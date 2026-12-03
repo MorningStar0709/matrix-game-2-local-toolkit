@@ -13,19 +13,22 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
     echo "Usage: EVAL_OUT=<dir> WORK_DIR=<dir> $0"
-    echo "  EVAL_OUT  evaluation results directory (default: outputs/eval-compare)"
+    echo "  EVAL_OUT  per-run results directory, replaced only on success (default: outputs/eval-compare)"
     echo "  WORK_DIR  base and merged video workspace (default: outputs)"
     exit 0
 fi
 WORK_DIR="${WORK_DIR:-$ROOT/outputs}"
 OUT="${EVAL_OUT:-$WORK_DIR/eval-compare}"
 mkdir -p "$OUT" "$WORK_DIR"
+RUN_OUT="$(mktemp -d "${TMPDIR:-/tmp}/worldlab-eval.XXXXXX")"
+cleanup() { rm -rf "$RUN_OUT"; }
+trap cleanup EXIT
 
 VISUAL=temporal_consistency,aesthetic_quality,imaging_quality,motion_smoothness
 
-eval_arm() {  # eval_arm < videos_dir > < dims > < tag >
+eval_arm() {  # eval_arm < videos_dir > < dims > <tag>
     echo "=== $(date '+%H:%M:%S') eval $3 ($2) on $1 ==="
-    if ! EVAL_OUT="$OUT/$3" bash tools/run_eval.sh "$1" "$2"; then
+    if ! EVAL_OUT="$RUN_OUT/$3" bash tools/run_eval.sh "$1" "$2"; then
         echo "Evaluation arm $3 failed" >&2
         return 1
     fi
@@ -58,21 +61,50 @@ for arm in base merged; do
     eval_arm "$dst" "scenario_consistency" "$arm-scenario"
 done
 
-python3 - "$OUT" <<'PY'
-import json, glob, os, sys
+python3 - "$RUN_OUT" <<'PY'
+import glob, json, os, sys
+
 out = sys.argv[1]
+expected = {
+    "base-visual": {"temporal_consistency", "aesthetic_quality",
+                    "imaging_quality", "motion_smoothness"},
+    "merged-visual": {"temporal_consistency", "aesthetic_quality",
+                      "imaging_quality", "motion_smoothness"},
+    "base-action": {"action_control"},
+    "merged-action": {"action_control"},
+    "base-scenario": {"scenario_consistency"},
+    "merged-scenario": {"scenario_consistency"},
+}
 rows = {}
-for f in sorted(glob.glob(os.path.join(out, "*", "*_eval_results.json"))):
-    tag = os.path.basename(os.path.dirname(f))
-    d = json.load(open(f))
-    for k, v in d.items():
-        val = v[0]
-        if isinstance(val, list):
-            val = " / ".join(f"{x:.4f}" for x in val)
-        else:
-            val = f"{val:.4f}"
-        rows.setdefault(k, {})[tag] = val
-for k in sorted(rows):
-    print(f"{k:22s} " + "  ".join(f"{t}={rows[k].get(t,'-')}" for t in sorted(rows[k])))
+for tag, metrics in expected.items():
+    files = glob.glob(os.path.join(out, tag, "*_eval_results.json"))
+    if len(files) != 1:
+        raise SystemExit(
+            f"No fresh valid result for {tag}: expected exactly one result JSON, found {len(files)}")
+    try:
+        with open(files[0], encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"No fresh valid result for {tag}: {exc}") from exc
+    if not isinstance(data, dict) or set(data) != metrics:
+        raise SystemExit(
+            f"No fresh valid result for {tag}: expected metrics {sorted(metrics)}, got {sorted(data) if isinstance(data, dict) else data}")
+    for key, value in data.items():
+        if not isinstance(value, list) or not value:
+            raise SystemExit(f"No fresh valid result for {tag}: empty or invalid {key}")
+        summary = value[0]
+        numbers = summary if isinstance(summary, list) else [summary]
+        if not numbers or not all(isinstance(x, (int, float)) and not isinstance(x, bool)
+                                  for x in numbers):
+            raise SystemExit(f"No fresh valid result for {tag}: invalid metric {key}")
+        val = " / ".join(f"{x:.4f}" for x in numbers)
+        rows.setdefault(key, {})[tag] = val
+
+for key in sorted(rows):
+    print(f"{key:22s} " + "  ".join(
+        f"{tag}={rows[key].get(tag, '-')}" for tag in sorted(rows[key])))
 PY
+rm -rf "${OUT:?}/"
+mv "$RUN_OUT" "$OUT"
+trap - EXIT
 echo "EVAL_ALL_DONE $(date '+%H:%M:%S')"

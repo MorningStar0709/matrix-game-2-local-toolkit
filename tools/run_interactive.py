@@ -362,9 +362,10 @@ def run_bench(args, pipeline, mode, state, holder):
         stem = os.path.basename(img)
         produced = os.path.join(ROOT, "outputs", stem + ".mp4")
         target = os.path.join(out_dir, f"{index:04d}_{name}.mp4")
-        if not os.path.exists(produced):
+        if not os.path.isfile(produced):
             print(f"[bench {n}/{len(items)}] MISSING {produced}", flush=True)
-            continue
+            raise SystemExit(
+                f"benchmark generation incomplete: expected MP4 not produced: {target}")
         os.replace(produced, target)
         for junk in (stem + "_current.mp4", stem + "_icon.mp4"):
             p = os.path.join(ROOT, "outputs", junk)
