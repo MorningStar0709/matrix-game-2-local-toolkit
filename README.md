@@ -78,7 +78,7 @@ bash tools/run-bench-compare.sh
 make eval
 ```
 
-`tools/run-bench-compare.sh` 生成 base 与 merged 的 7×13 动作视频及 mirror 视频；`make eval` 对 `outputs/` 中这些视频运行 6 个可用维度，结果默认写入 `outputs/eval-compare/`。可通过 `WORK_DIR` 与 `EVAL_OUT` 更换输入和输出目录。`make eval` 只评分，不负责生成视频。生成脚本在任一 arm 失败或预期 MP4 缺失时立即报错；评测脚本先写入独立临时目录，仅在六个 arm 均产出新鲜且指标完整的 JSON 后替换 `EVAL_OUT` 并打印完成标记，失败时保留上次成功结果。
+`tools/run-bench-compare.sh` 生成 base 与 merged 的 7×13 动作视频及 mirror 视频；`make eval` 对 `outputs/` 中这些视频运行 6 个可用维度，结果默认写入 `outputs/eval-compare/`。可通过 `WORK_DIR` 与 `EVAL_OUT` 更换输入和输出目录。`make eval` 只评分，不负责生成视频。生成脚本在独立暂存目录校验每个 arm 的完整预期文件名（数量由实际 PNG 输入动态计算），全部通过后才发布视频，任一 arm 失败或产物缺失时保留上次结果；评测脚本同样先暂存，仅在六个 arm 均产出新鲜、有限且指标完整的 JSON 后，通过同文件系统上的备份替换发布 `EVAL_OUT`，失败时保留上次成功结果。
 
 ## 目录结构
 

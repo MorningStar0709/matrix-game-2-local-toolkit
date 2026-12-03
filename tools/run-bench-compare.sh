@@ -2,42 +2,116 @@
 # 第一次真对比：base（蒸馏档原版）vs merged（卡牌画风 LoRA 合并后），
 # 同一批 init 图、同一 seed、同一套恒定动作协议。
 #
-#   Arm A  outputs/bench-base          13 动作 × 8 图（beach/forest）
+#   Arm A  outputs/bench-base          13 动作 × PNG 图（beach/forest）
 #   Arm B  outputs/bench-merged        同上，换 merged.safetensors
-#   Arm C  outputs/bench-base-mirror   8 组对称序列 × 8 图（scenario_consistency 专用）
+#   Arm C  outputs/bench-base-mirror   8 组对称序列 × PNG 图（scenario_consistency 专用）
 #   Arm D  outputs/bench-merged-mirror 同上
 #
-# 规模说明：官方协议是 32 图 × 13 动作，这里取 2 场景 × 4 图 = 8 图的子集
-# （每个动作 8 个样本），先把链路与量级跑出来，全协议后续再上。
+# 规模说明：官方协议是 32 图 × 13 动作，这里取 beach/forest 两个场景。
+# 预期数量由 _bench_items 根据实际 PNG 文件计算（跳过 .jpg 等其他格式）。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 PY=.venv/bin/python
 MERGED="$ROOT/models/Matrix-Game-2.0/lora_card_style/merged.safetensors"
 SCENES=beach,forest
+mkdir -p "$ROOT/outputs"
+STAGING="$(mktemp -d "$ROOT/outputs/.bench-stage-XXXXXX")"
+cleanup() { rm -rf "$STAGING"; }
+trap cleanup EXIT
 
-run() {  # run <out> <expected-count> [extra args...]
-    local out="$1" expected="$2" count
-    shift 2
+run() {  # run <out> <bench-mirror> <expected-plan> [extra args...]
+    local out="$1" mirrors="$2" plan="$3"
+    shift 3
     echo "=== $(date '+%H:%M:%S') start $* ==="
     if ! timeout 7200 "$PY" tools/run_interactive.py --bench --bench-scenes "$SCENES" \
-        --no-preview --bench-out "outputs/$out" "$@"; then
+        --no-preview --bench-mirror "$mirrors" --bench-out "$STAGING/$out" "$@"; then
         echo "Benchmark arm $out failed" >&2
         return 1
     fi
-    count=$(find "outputs/$out" -maxdepth 1 -type f -name '*.mp4' | wc -l)
-    if [[ "$count" -ne "$expected" ]]; then
-        echo "Benchmark arm $out produced $count MP4s, expected $expected" >&2
+    if ! "$PY" - "$STAGING/$out" "$plan" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+out, plan_file = sys.argv[1:]
+if not plan_file:
+    raise SystemExit("BENCH_PLAN is required for benchmark output validation")
+expected = set(json.loads(Path(plan_file).read_text(encoding="utf-8")))
+actual = {path.name for path in Path(out).glob("*.mp4") if path.is_file()}
+if actual != expected:
+    raise SystemExit(
+        f"Benchmark arm {Path(out).name} output mismatch: "
+        f"missing={sorted(expected - actual)}, unexpected={sorted(actual - expected)}")
+PY
+    then
+        echo "Benchmark arm $out failed output validation" >&2
         return 1
     fi
-    echo "=== $(date '+%H:%M:%S') done $out count=$count ==="
+    echo "=== $(date '+%H:%M:%S') done $out ==="
 }
 
-run bench-base 104
-run bench-merged 104 --checkpoint "$MERGED"
-run bench-base-mirror 168 --bench-mirror 8
-run bench-merged-mirror 168 --bench-mirror 8 --checkpoint "$MERGED"
+PLAN_STD="$STAGING/expected-standard.json"
+PLAN_MIRROR="$STAGING/expected-mirror.json"
+"$PY" - "$SCENES" "$PLAN_STD" "$PLAN_MIRROR" <<'PY'
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, os.path.join(os.getcwd(), "tools"))
+from run_interactive import BENCH_IMAGES, _bench_items
+
+scenes, standard_file, mirror_file = sys.argv[1:]
+for mirrors, plan_file in ((0, standard_file), (8, mirror_file)):
+    args = argparse.Namespace(
+        bench_images=os.environ.get("BENCH_IMAGES") or BENCH_IMAGES,
+        bench_scenes=scenes, bench_actions=None, bench_mirror=mirrors, frames=12)
+    plan = [f"{index:04d}_{name}.mp4" for index, name, _, _ in _bench_items(args)]
+    Path(plan_file).write_text(json.dumps(plan), encoding="utf-8")
+PY
+
+run bench-base 0 "$PLAN_STD"
+run bench-merged 0 "$PLAN_STD" --checkpoint "$MERGED"
+run bench-base-mirror 8 "$PLAN_MIRROR"
+run bench-merged-mirror 8 "$PLAN_MIRROR" --checkpoint "$MERGED"
+python3 - "$ROOT/outputs" "$STAGING" <<'PY'
+from pathlib import Path
+import shutil
+import sys
+
+published, staged = map(Path, sys.argv[1:])
+names = ("bench-base", "bench-merged", "bench-base-mirror", "bench-merged-mirror")
+for name in names:
+    target = published / name
+    backup = target.with_name(target.name + ".previous")
+    if backup.exists() or backup.is_symlink():
+        raise SystemExit(f"Refusing to overwrite benchmark backup: {backup}")
+    if target.is_symlink() or (target.exists() and not target.is_dir()):
+        raise SystemExit(f"Refusing to replace non-directory benchmark output: {target}")
+for name in names:
+    target, backup = published / name, published / (name + ".previous")
+    if target.exists():
+        target.replace(backup)
+try:
+    for name in names:
+        (staged / name).replace(published / name)
+except BaseException:
+    for name in names:
+        target, backup = published / name, published / (name + ".previous")
+        if backup.exists():
+            if target.exists():
+                shutil.rmtree(target)
+            backup.replace(target)
+    raise
+for name in names:
+    backup = published / (name + ".previous")
+    if backup.exists():
+        shutil.rmtree(backup)
+PY
+trap - EXIT
 echo "ALL_DONE $(date '+%H:%M:%S')"
 for d in bench-base bench-merged bench-base-mirror bench-merged-mirror; do
-    echo "$d $(ls outputs/$d/*.mp4 2>/dev/null | wc -l)"
+    echo "$d $(find "outputs/$d" -maxdepth 1 -type f -name '*.mp4' | wc -l)"
 done

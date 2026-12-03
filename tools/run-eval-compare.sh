@@ -19,8 +19,27 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 WORK_DIR="${WORK_DIR:-$ROOT/outputs}"
 OUT="${EVAL_OUT:-$WORK_DIR/eval-compare}"
-mkdir -p "$OUT" "$WORK_DIR"
-RUN_OUT="$(mktemp -d "${TMPDIR:-/tmp}/worldlab-eval.XXXXXX")"
+mkdir -p "$WORK_DIR"
+python3 - "$OUT" "$WORK_DIR" <<'PY'
+from pathlib import Path
+import sys
+
+out = Path(sys.argv[1]).expanduser().resolve()
+work = Path(sys.argv[2]).expanduser().resolve()
+unsafe = {Path("/"), Path.home().resolve(), work,
+          Path(sys.argv[2]).expanduser().resolve()}
+# The script's repository root is also never a disposable results directory.
+script_root = Path.cwd().resolve()
+unsafe.update(script_root.parents)
+unsafe.add(script_root)
+if out in unsafe or not out.name or out.name in (".", ".."):
+    raise SystemExit(f"Refusing unsafe EVAL_OUT: {sys.argv[1]}")
+if out.exists() and (out.is_symlink() or not out.is_dir()):
+    raise SystemExit(f"Refusing unsafe EVAL_OUT (not a directory): {sys.argv[1]}")
+PY
+mkdir -p "$(dirname "$OUT")"
+OUT="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
+RUN_OUT="$(mktemp -d "$(dirname "$OUT")/.worldlab-eval.XXXXXX")"
 cleanup() { rm -rf "$RUN_OUT"; }
 trap cleanup EXIT
 
@@ -62,7 +81,7 @@ for arm in base merged; do
 done
 
 python3 - "$RUN_OUT" <<'PY'
-import glob, json, os, sys
+import glob, json, math, os, sys
 
 out = sys.argv[1]
 expected = {
@@ -94,8 +113,10 @@ for tag, metrics in expected.items():
             raise SystemExit(f"No fresh valid result for {tag}: empty or invalid {key}")
         summary = value[0]
         numbers = summary if isinstance(summary, list) else [summary]
-        if not numbers or not all(isinstance(x, (int, float)) and not isinstance(x, bool)
-                                  for x in numbers):
+        if not numbers or not all(
+                isinstance(x, (int, float)) and not isinstance(x, bool)
+                and (not isinstance(x, float) or math.isfinite(x))
+                for x in numbers):
             raise SystemExit(f"No fresh valid result for {tag}: invalid metric {key}")
         val = " / ".join(f"{x:.4f}" for x in numbers)
         rows.setdefault(key, {})[tag] = val
@@ -104,7 +125,28 @@ for key in sorted(rows):
     print(f"{key:22s} " + "  ".join(
         f"{tag}={rows[key].get(tag, '-')}" for tag in sorted(rows[key])))
 PY
-rm -rf "${OUT:?}/"
-mv "$RUN_OUT" "$OUT"
+python3 - "$OUT" "$RUN_OUT" <<'PY'
+from pathlib import Path
+import shutil
+import sys
+
+out, staged = map(Path, sys.argv[1:])
+backup = out.with_name(out.name + ".previous")
+if backup.exists() or backup.is_symlink():
+    raise SystemExit(f"Refusing to overwrite evaluation backup: {backup}")
+had_previous = out.exists()
+if had_previous:
+    if out.is_symlink() or not out.is_dir():
+        raise SystemExit(f"Refusing unsafe EVAL_OUT (not a directory): {out}")
+    out.replace(backup)
+try:
+    staged.replace(out)
+except BaseException:
+    if not out.exists():
+        backup.replace(out)
+    raise
+if had_previous:
+    shutil.rmtree(backup)
+PY
 trap - EXIT
 echo "EVAL_ALL_DONE $(date '+%H:%M:%S')"
