@@ -60,6 +60,22 @@ class TestEvalCompareFailFast(unittest.TestCase):
                     "merged-action", "base-scenario", "merged-scenario"):
             self.assertEqual(len(list((self.out / tag).glob("*_eval_results.json"))), 1)
 
+    def test_parent_path_glob_metacharacters_are_literal(self):
+        self.out = self.root / "eval[1]" / "results"
+        result = self.run_compare()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("EVAL_ALL_DONE", result.stdout)
+        self.assertTrue((self.out / "base-visual").is_dir())
+        self.assertFalse((self.root / "eval1").exists())
+
+    def test_quoted_tilde_paths_are_normalized(self):
+        result = self.run_compare({"HOME": str(self.root),
+                                   "WORK_DIR": "~/videos", "EVAL_OUT": "~/results"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("EVAL_ALL_DONE", result.stdout)
+        self.assertTrue((self.root / "results" / "base-visual").is_dir())
+        self.assertFalse((self.root / "~").exists())
+
     def test_zero_result_run_is_rejected(self):
         self.write_eval('mkdir -p "$EVAL_OUT"\nexit 0\n')
         result = self.run_compare()
@@ -160,6 +176,29 @@ class TestEvalCompareFailFast(unittest.TestCase):
         self.assertEqual(previous.read_text(encoding="utf-8"), "keep")
         self.assertFalse(self.out.with_name(self.out.name + ".previous").exists())
 
+    def test_first_publication_failure_preserves_original_error(self):
+        from unittest import mock
+
+        staged = self.root / ".worldlab-eval.test"
+        staged.mkdir()
+        (staged / "new.txt").write_text("new", encoding="utf-8")
+        script = (self.root / "tools" / "run-eval-compare.sh").read_text(encoding="utf-8")
+        publish = script.rsplit("<<'PY'\n", 2)[2].split("\nPY\n", 1)[0]
+        original = Path.replace
+
+        def fail_staged(path, target):
+            if path == staged:
+                raise OSError("injected first publication failure")
+            return original(path, target)
+
+        with mock.patch("sys.argv", ["publish", str(self.out), str(staged)]), \
+                mock.patch.object(Path, "replace", fail_staged):
+            with self.assertRaisesRegex(OSError, "injected first publication failure"):
+                exec(compile(publish, "<publish>", "exec"), {"__name__": "__main__"})
+        self.assertFalse(self.out.exists())
+        self.assertFalse(self.out.with_name(self.out.name + ".previous").exists())
+        self.assertEqual((staged / "new.txt").read_text(encoding="utf-8"), "new")
+
     def test_unsafe_output_paths_are_rejected(self):
         sandbox = self.root / "sandbox"
         shutil.copytree(self.root / "tools", sandbox / "tools")
@@ -171,6 +210,45 @@ class TestEvalCompareFailFast(unittest.TestCase):
                 result = subprocess.run(
                     ["bash", str(sandbox / "tools" / "run-eval-compare.sh")],
                     env=env, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+                self.assertIn("Refusing unsafe EVAL_OUT", result.stderr)
+                self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
+
+    def test_output_ancestor_of_work_directory_is_rejected(self):
+        project = self.root / "project"
+        work = project / "videos"
+        for arm in ("base", "merged"):
+            (work / f"bench-{arm}").mkdir(parents=True)
+            (work / f"bench-{arm}-mirror").mkdir()
+        sentinel = project / "sentinel"
+        sentinel.write_text("keep", encoding="utf-8")
+        result = self.run_compare({"WORK_DIR": str(work), "EVAL_OUT": str(project)})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+        self.assertIn("Refusing unsafe EVAL_OUT", result.stderr)
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
+        self.assertTrue((work / "bench-base").is_dir())
+
+    def test_reserved_input_output_paths_are_rejected(self):
+        cases = (
+            ("bench-base", False),
+            ("bench-merged", False),
+            ("bench-base-mirror", True),
+            ("bench-merged-mirror", True),
+            ("bench-base-scen", True),
+            ("bench-merged-scen", True),
+            ("bench-custom-mirror", True),
+            ("bench-custom-scen", True),
+        )
+        for name, nested in cases:
+            with self.subTest(name=name):
+                reserved = self.work / name
+                reserved.mkdir(parents=True, exist_ok=True)
+                sentinel = reserved / "sentinel"
+                sentinel.write_text("keep", encoding="utf-8")
+                out = reserved / "results" if nested else reserved
+                result = self.run_compare({"EVAL_OUT": str(out)})
                 self.assertNotEqual(result.returncode, 0)
                 self.assertNotIn("EVAL_ALL_DONE", result.stdout)
                 self.assertIn("Refusing unsafe EVAL_OUT", result.stderr)
@@ -218,6 +296,7 @@ class TestBenchCompareFailFast(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "tools").mkdir()
         shutil.copy2(ROOT / "tools" / "run-bench-compare.sh", self.root / "tools")
+        shutil.copy2(ROOT / "tools" / "run_interactive.py", self.root / "tools")
         self.log = self.root / "arms.log"
         self.images = self.root / "images"
         (self.images / "beach").mkdir(parents=True)
@@ -227,16 +306,22 @@ class TestBenchCompareFailFast(unittest.TestCase):
         for name in ("01.png", "02.png", "03.png", "00.jpg"):
             (self.images / "forest" / name).write_bytes(b"image")
         for command, body in {
-                "bench_actions.py": "SUPPORTED_ACTIONS = ('forward', 'left', 'right')\n",
+                "bench_actions.py": (
+                    "SUPPORTED_ACTIONS = ('forward', 'left', 'right')\n"
+                    "def action_cond(action): return ([0], [0.0])\n"),
+                "preview_terminal.py": "",
                 "bench_plan.py": (
-                    "import json, os, sys\n"
-                    "standard, mirror = sys.argv[2:]\n"
-                    "n = 21\n"
-                    "names = os.environ['EXPECTED_NAMES'].split(',') "
-                    "if os.environ.get('EXPECTED_NAMES') else "
-                    "[f'{i:04d}_video.mp4' for i in range(n)]\n"
-                    "with open(standard, 'w') as f: json.dump(names, f)\n"
-                    "with open(mirror, 'w') as f: json.dump(names, f)\n"),
+                    "import argparse, json, os, sys\n"
+                    "sys.path.insert(0, os.path.dirname(__file__))\n"
+                    "from run_interactive import _bench_items\n"
+                    "images, scenes, standard, mirror = sys.argv[1:]\n"
+                    "for mirrors, plan_file in ((0, standard), (8, mirror)):\n"
+                    "    args = argparse.Namespace(bench_images=images, bench_scenes=scenes, "
+                    "bench_actions=None, bench_mirror=mirrors, frames=12)\n"
+                    "    names = [f'{index:04d}_{name}.mp4' for index, name, _, _ in _bench_items(args)]\n"
+                    "    if os.environ.get('EXPECTED_NAMES'):\n"
+                    "        names = os.environ['EXPECTED_NAMES'].split(',')\n"
+                    "    with open(plan_file, 'w') as f: json.dump(names, f)\n"),
         }.items():
             (self.root / "tools" / command).write_text(body, encoding="utf-8")
         python = self.root / ".venv" / "bin" / "python"
@@ -244,7 +329,7 @@ class TestBenchCompareFailFast(unittest.TestCase):
         python.write_text(
             '#!/bin/bash\n'
             'if [[ "$1" == "-" && "$2" == "beach,forest" && "$3" == *expected-standard.json ]]; then\n'
-            '  exec python3 "$ROOT/tools/bench_plan.py" "$2" "$3" "$4"\n'
+            '  exec python3 "$ROOT/tools/bench_plan.py" "${5:-$BENCH_IMAGES}" "$2" "$3" "$4"\n'
             'fi\n'
             'if [[ "$1" == "-" ]]; then exec python3 "$@"; fi\n'
             'printf "%s\\n" "$*" >> "$ARM_LOG"\n'
@@ -291,6 +376,16 @@ class TestBenchCompareFailFast(unittest.TestCase):
         self.assertIn("bench-base", result.stderr)
         self.assertEqual(len(self.log.read_text().splitlines()), 1)
 
+    def test_empty_requested_scene_is_rejected_before_any_arm(self):
+        for path in (self.images / "forest").iterdir():
+            path.unlink()
+        self.successful_bench()
+        result = self.run_compare({"EXPECTED_NAMES": "0000_video.mp4,0001_video.mp4"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("ALL_DONE", result.stdout)
+        self.assertIn("no init PNGs for requested scene: forest", result.stderr)
+        self.assertFalse(self.log.exists())
+
     def test_complete_outputs_print_completion_marker(self):
         self.successful_bench()
         result = self.run_compare({"EXPECTED_NAMES": "0000_video.mp4,0001_video.mp4"})
@@ -300,6 +395,27 @@ class TestBenchCompareFailFast(unittest.TestCase):
             self.assertEqual(
                 sorted(p.name for p in (self.root / "outputs" / arm).glob("*.mp4")),
                 ["0000_video.mp4", "0001_video.mp4"])
+
+    def test_success_leaves_no_staging_directory(self):
+        self.successful_bench()
+        result = self.run_compare({"EXPECTED_NAMES": "0000_video.mp4,0001_video.mp4"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("ALL_DONE", result.stdout)
+        self.assertEqual(list((self.root / "outputs").glob(".bench-stage-*")), [])
+
+    def test_custom_bench_images_used_for_planning_and_generation(self):
+        custom = self.root / "custom-images"
+        shutil.copytree(self.images, custom)
+        shutil.rmtree(self.images)
+        self.successful_bench()
+        result = self.run_compare({"BENCH_IMAGES": str(custom),
+                                   "EXPECTED_NAMES": "0000_video.mp4,0001_video.mp4"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("ALL_DONE", result.stdout)
+        arms = self.log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(arms), 4)
+        for arm in arms:
+            self.assertIn(f"--bench-images {custom}", arm)
 
     def test_stale_outputs_do_not_mask_shortened_run(self):
         for arm in ("bench-base", "bench-merged", "bench-base-mirror", "bench-merged-mirror"):
@@ -359,6 +475,76 @@ class TestBenchCompareFailFast(unittest.TestCase):
             self.assertEqual((self.root / "outputs" / name / "old.txt").read_text(), "old")
             self.assertFalse((self.root / "outputs" / (name + ".previous")).exists())
 
+    def test_benchmark_backup_failure_restores_completed_moves(self):
+        from unittest import mock
+
+        names = ("bench-base", "bench-merged", "bench-base-mirror", "bench-merged-mirror")
+        published = self.root / "outputs"
+        staged = self.root / "staged"
+        for name in names:
+            (published / name).mkdir(parents=True)
+            (published / name / "old.txt").write_text("old", encoding="utf-8")
+            (staged / name).mkdir(parents=True)
+            (staged / name / "new.txt").write_text("new", encoding="utf-8")
+        script = (self.root / "tools" / "run-bench-compare.sh").read_text(encoding="utf-8")
+        publish = script.rsplit("<<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
+        original = Path.replace
+        calls = 0
+
+        def fail_second_backup(path, target):
+            nonlocal calls
+            if path.parent == published and path.name in names:
+                calls += 1
+                if calls == 2:
+                    raise OSError("injected benchmark backup failure")
+            return original(path, target)
+
+        with mock.patch("sys.argv", ["publish", str(published), str(staged)]), \
+                mock.patch.object(Path, "replace", fail_second_backup):
+            with self.assertRaisesRegex(OSError, "injected benchmark backup failure"):
+                exec(compile(publish, "<publish>", "exec"), {"__name__": "__main__"})
+        for name in names:
+            self.assertEqual((published / name / "old.txt").read_text(), "old")
+            self.assertFalse((published / (name + ".previous")).exists())
+
+    def test_benchmark_publish_removes_new_arms_on_failure(self):
+        from unittest import mock
+
+        names = ("bench-base", "bench-merged", "bench-base-mirror", "bench-merged-mirror")
+        previous = {"bench-base", "bench-base-mirror"}
+        published = self.root / "outputs"
+        staged = self.root / "staged"
+        for name in names:
+            if name in previous:
+                (published / name).mkdir(parents=True)
+                (published / name / "old.txt").write_text("old", encoding="utf-8")
+            (staged / name).mkdir(parents=True)
+            (staged / name / "new.txt").write_text("new", encoding="utf-8")
+        script = (self.root / "tools" / "run-bench-compare.sh").read_text(encoding="utf-8")
+        publish = script.rsplit("<<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
+        original = Path.replace
+        calls = 0
+
+        def fail_third_publish(path, target):
+            nonlocal calls
+            if path.parent == staged:
+                calls += 1
+                if calls == 3:
+                    raise OSError("injected benchmark publish failure")
+            return original(path, target)
+
+        with mock.patch("sys.argv", ["publish", str(published), str(staged)]), \
+                mock.patch.object(Path, "replace", fail_third_publish):
+            with self.assertRaisesRegex(OSError, "injected benchmark publish failure"):
+                exec(compile(publish, "<publish>", "exec"), {"__name__": "__main__"})
+        for name in names:
+            target = published / name
+            if name in previous:
+                self.assertEqual((target / "old.txt").read_text(), "old")
+            else:
+                self.assertFalse(target.exists())
+            self.assertFalse((published / (name + ".previous")).exists())
+
 
 class TestBenchPlan(unittest.TestCase):
     def test_real_image_extensions_determine_expected_counts(self):
@@ -414,6 +600,7 @@ class TestBenchRunMissingOutput(unittest.TestCase):
         streaming = types.SimpleNamespace(set_seed=lambda seed: None)
         with mock.patch.dict(sys.modules, {"inference_streaming": streaming}), \
                 mock.patch.object(module, "_bench_items", return_value=items), \
+                mock.patch.object(module.os.path, "lexists", return_value=False), \
                 mock.patch.object(module.os.path, "isfile", return_value=False), \
                 mock.patch.object(module.os, "makedirs"), \
                 redirect_stdout(output):
@@ -422,6 +609,49 @@ class TestBenchRunMissingOutput(unittest.TestCase):
         self.assertNotEqual(raised.exception.code, 0)
         self.assertIn("MISSING", output.getvalue())
         self.assertNotIn("[bench done]", output.getvalue())
+
+    def test_stale_video_is_removed_and_not_published(self):
+        import argparse
+        import importlib.util
+        import io
+        import sys
+        import types
+        from contextlib import redirect_stdout
+        from unittest import mock
+
+        spec = importlib.util.spec_from_file_location(
+            "run_interactive", ROOT / "tools" / "run_interactive.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        class Pipeline:
+            def generate_videos(self, mode):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outputs = root / "outputs"
+            outputs.mkdir()
+            stale = outputs / "init.png.mp4"
+            stale.write_bytes(b"stale")
+            out_dir = root / "bench"
+            args = argparse.Namespace(
+                bench_images="unused", bench_scenes="beach", bench_actions="forward",
+                frames=12, bench_mirror=0, bench_limit=0, bench_out=str(out_dir), seed=0)
+            items = [(0, "forward", None, "/tmp/init.png")]
+            output = io.StringIO()
+            streaming = types.SimpleNamespace(set_seed=lambda seed: None)
+            with mock.patch.dict(sys.modules, {"inference_streaming": streaming}), \
+                    mock.patch.object(module, "ROOT", str(root)), \
+                    mock.patch.object(module, "_bench_items", return_value=items), \
+                    redirect_stdout(output):
+                with self.assertRaises(SystemExit) as raised:
+                    module.run_bench(args, Pipeline(), "universal", {}, [None])
+            self.assertNotEqual(raised.exception.code, 0)
+            self.assertIn("MISSING", output.getvalue())
+            self.assertFalse(stale.exists())
+            self.assertFalse((out_dir / "0000_forward.mp4").exists())
+            self.assertNotIn("[bench done]", output.getvalue())
 
 
 class TestSetupCleanup(unittest.TestCase):

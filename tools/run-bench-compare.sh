@@ -19,13 +19,16 @@ mkdir -p "$ROOT/outputs"
 STAGING="$(mktemp -d "$ROOT/outputs/.bench-stage-XXXXXX")"
 cleanup() { rm -rf "$STAGING"; }
 trap cleanup EXIT
+BENCH_IMAGES="${BENCH_IMAGES:-${WORLDLAB_UPSTREAM:-$ROOT/upstream}/Matrix-Game-1/GameWorldScore/asset/init_image}"
+BENCH_IMAGES="$(python3 -c 'import os, sys; print(os.path.abspath(os.path.expanduser(sys.argv[1])))' "$BENCH_IMAGES")"
 
 run() {  # run <out> <bench-mirror> <expected-plan> [extra args...]
     local out="$1" mirrors="$2" plan="$3"
     shift 3
     echo "=== $(date '+%H:%M:%S') start $* ==="
     if ! timeout 7200 "$PY" tools/run_interactive.py --bench --bench-scenes "$SCENES" \
-        --no-preview --bench-mirror "$mirrors" --bench-out "$STAGING/$out" "$@"; then
+        --bench-images "$BENCH_IMAGES" --no-preview --bench-mirror "$mirrors" \
+        --bench-out "$STAGING/$out" "$@"; then
         echo "Benchmark arm $out failed" >&2
         return 1
     fi
@@ -53,7 +56,7 @@ PY
 
 PLAN_STD="$STAGING/expected-standard.json"
 PLAN_MIRROR="$STAGING/expected-mirror.json"
-"$PY" - "$SCENES" "$PLAN_STD" "$PLAN_MIRROR" <<'PY'
+"$PY" - "$SCENES" "$PLAN_STD" "$PLAN_MIRROR" "$BENCH_IMAGES" <<'PY'
 import argparse
 import json
 import os
@@ -61,12 +64,12 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, os.path.join(os.getcwd(), "tools"))
-from run_interactive import BENCH_IMAGES, _bench_items
+from run_interactive import _bench_items
 
-scenes, standard_file, mirror_file = sys.argv[1:]
+scenes, standard_file, mirror_file, bench_images = sys.argv[1:]
 for mirrors, plan_file in ((0, standard_file), (8, mirror_file)):
     args = argparse.Namespace(
-        bench_images=os.environ.get("BENCH_IMAGES") or BENCH_IMAGES,
+        bench_images=bench_images,
         bench_scenes=scenes, bench_actions=None, bench_mirror=mirrors, frames=12)
     plan = [f"{index:04d}_{name}.mp4" for index, name, _, _ in _bench_items(args)]
     Path(plan_file).write_text(json.dumps(plan), encoding="utf-8")
@@ -90,27 +93,30 @@ for name in names:
         raise SystemExit(f"Refusing to overwrite benchmark backup: {backup}")
     if target.is_symlink() or (target.exists() and not target.is_dir()):
         raise SystemExit(f"Refusing to replace non-directory benchmark output: {target}")
-for name in names:
-    target, backup = published / name, published / (name + ".previous")
-    if target.exists():
-        target.replace(backup)
+moved = []
+published_names = []
 try:
     for name in names:
-        (staged / name).replace(published / name)
-except BaseException:
-    for name in names:
         target, backup = published / name, published / (name + ".previous")
-        if backup.exists():
-            if target.exists():
-                shutil.rmtree(target)
-            backup.replace(target)
+        if target.exists():
+            target.replace(backup)
+            moved.append(name)
+    for name in names:
+        (staged / name).replace(published / name)
+        published_names.append(name)
+except BaseException:
+    for name in reversed(published_names):
+        target = published / name
+        if target.exists():
+            shutil.rmtree(target)
+    for name in reversed(moved):
+        target, backup = published / name, published / (name + ".previous")
+        backup.replace(target)
     raise
-for name in names:
+for name in moved:
     backup = published / (name + ".previous")
-    if backup.exists():
-        shutil.rmtree(backup)
+    shutil.rmtree(backup)
 PY
-trap - EXIT
 echo "ALL_DONE $(date '+%H:%M:%S')"
 for d in bench-base bench-merged bench-base-mirror bench-merged-mirror; do
     echo "$d $(find "outputs/$d" -maxdepth 1 -type f -name '*.mp4' | wc -l)"

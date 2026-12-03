@@ -306,8 +306,11 @@ def _bench_items(args):
     images = []
     for scene in scenes:
         scene_dir = os.path.join(args.bench_images, scene)
-        images += [os.path.join(scene_dir, f) for f in sorted(os.listdir(scene_dir))
-                   if f.endswith(".png")]
+        scene_images = [os.path.join(scene_dir, f) for f in sorted(os.listdir(scene_dir))
+                        if f.endswith(".png")]
+        if not scene_images:
+            raise SystemExit(f"no init PNGs for requested scene: {scene}")
+        images += scene_images
     if not images:
         raise SystemExit(f"no init images under {args.bench_images} (scenes={scenes})")
 
@@ -358,9 +361,11 @@ def run_bench(args, pipeline, mode, state, holder):
         state["image"] = img
         holder[0] = action_src
         ist.set_seed(args.seed)  # 同 seed 同噪声明，base/merged 才能逐帧对表
-        pipeline.generate_videos(mode)
         stem = os.path.basename(img)
         produced = os.path.join(ROOT, "outputs", stem + ".mp4")
+        if os.path.lexists(produced):
+            os.remove(produced)
+        pipeline.generate_videos(mode)
         target = os.path.join(out_dir, f"{index:04d}_{name}.mp4")
         if not os.path.isfile(produced):
             print(f"[bench {n}/{len(items)}] MISSING {produced}", flush=True)

@@ -19,26 +19,41 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 WORK_DIR="${WORK_DIR:-$ROOT/outputs}"
 OUT="${EVAL_OUT:-$WORK_DIR/eval-compare}"
-mkdir -p "$WORK_DIR"
-python3 - "$OUT" "$WORK_DIR" <<'PY'
+NORMALIZED="$(python3 - "$WORK_DIR" "$OUT" <<'PY'
+import fnmatch
 from pathlib import Path
 import sys
 
-out = Path(sys.argv[1]).expanduser().resolve()
-work = Path(sys.argv[2]).expanduser().resolve()
-unsafe = {Path("/"), Path.home().resolve(), work,
-          Path(sys.argv[2]).expanduser().resolve()}
+work = Path(sys.argv[1]).expanduser().resolve()
+out = Path(sys.argv[2]).expanduser().resolve()
+unsafe = {Path("/"), Path.home().resolve(), work}
 # The script's repository root is also never a disposable results directory.
 script_root = Path.cwd().resolve()
 unsafe.update(script_root.parents)
 unsafe.add(script_root)
-if out in unsafe or not out.name or out.name in (".", ".."):
-    raise SystemExit(f"Refusing unsafe EVAL_OUT: {sys.argv[1]}")
+reserved = {work / name for name in (
+    "bench-base", "bench-merged", "bench-base-mirror", "bench-merged-mirror",
+    "bench-base-scen", "bench-merged-scen")}
+for candidate in (out, *out.parents):
+    if candidate.parent == work and any(
+            fnmatch.fnmatchcase(candidate.name, pattern)
+            for pattern in ("bench-*-mirror", "bench-*-scen")):
+        reserved.add(candidate)
+if (out in unsafe or out in work.parents or not out.name
+        or out.name in (".", "..")
+        or any(out == path or path in out.parents for path in reserved)):
+    raise SystemExit(f"Refusing unsafe EVAL_OUT: {sys.argv[2]}")
 if out.exists() and (out.is_symlink() or not out.is_dir()):
-    raise SystemExit(f"Refusing unsafe EVAL_OUT (not a directory): {sys.argv[1]}")
+    raise SystemExit(f"Refusing unsafe EVAL_OUT (not a directory): {sys.argv[2]}")
+print(work)
+print(out)
 PY
+)"
+mapfile -t NORMALIZED_PATHS <<< "$NORMALIZED"
+WORK_DIR="${NORMALIZED_PATHS[0]}"
+OUT="${NORMALIZED_PATHS[1]}"
+mkdir -p "$WORK_DIR"
 mkdir -p "$(dirname "$OUT")"
-OUT="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 RUN_OUT="$(mktemp -d "$(dirname "$OUT")/.worldlab-eval.XXXXXX")"
 cleanup() { rm -rf "$RUN_OUT"; }
 trap cleanup EXIT
@@ -81,7 +96,9 @@ for arm in base merged; do
 done
 
 python3 - "$RUN_OUT" <<'PY'
-import glob, json, math, os, sys
+import json, math
+from pathlib import Path
+import sys
 
 out = sys.argv[1]
 expected = {
@@ -96,7 +113,7 @@ expected = {
 }
 rows = {}
 for tag, metrics in expected.items():
-    files = glob.glob(os.path.join(out, tag, "*_eval_results.json"))
+    files = list(Path(out, tag).glob("*_eval_results.json"))
     if len(files) != 1:
         raise SystemExit(
             f"No fresh valid result for {tag}: expected exactly one result JSON, found {len(files)}")
@@ -142,7 +159,7 @@ if had_previous:
 try:
     staged.replace(out)
 except BaseException:
-    if not out.exists():
+    if had_previous and not out.exists():
         backup.replace(out)
     raise
 if had_previous:
