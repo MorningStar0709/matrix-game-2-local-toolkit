@@ -1,0 +1,231 @@
+{
+    "scenario_consistency": [
+        0.8694742517978872,
+        [
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0160_Mirror_5.mp4",
+                "video_results": 0.885889913521561
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0032_Mirror_1.mp4",
+                "video_results": 0.9037206088795382
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0003_Mirror_0.mp4",
+                "video_results": 0.8317413030886183
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0165_Mirror_5.mp4",
+                "video_results": 0.8379711375517004
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0192_Mirror_6.mp4",
+                "video_results": 0.7923617942660462
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0005_Mirror_0.mp4",
+                "video_results": 0.8881217133765127
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0004_Mirror_0.mp4",
+                "video_results": 0.9319563323376225
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0132_Mirror_4.mp4",
+                "video_results": 0.9230139489267386
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0230_Mirror_7.mp4",
+                "video_results": 0.8498202754001991
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0070_Mirror_2.mp4",
+                "video_results": 0.944236011131137
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0068_Mirror_2.mp4",
+                "video_results": 0.9189446617575253
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0162_Mirror_5.mp4",
+                "video_results": 0.830958766563266
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0034_Mirror_1.mp4",
+                "video_results": 0.7473665424421722
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0193_Mirror_6.mp4",
+                "video_results": 0.8488211687873392
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0164_Mirror_5.mp4",
+                "video_results": 0.918300075157016
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0131_Mirror_4.mp4",
+                "video_results": 0.860767723532284
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0096_Mirror_3.mp4",
+                "video_results": 0.9294724557913986
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0228_Mirror_7.mp4",
+                "video_results": 0.9343603395948223
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0069_Mirror_2.mp4",
+                "video_results": 0.8526083104750689
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0224_Mirror_7.mp4",
+                "video_results": 0.8217758926690794
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0227_Mirror_7.mp4",
+                "video_results": 0.8635511360916437
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0036_Mirror_1.mp4",
+                "video_results": 0.9248770395914714
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0130_Mirror_4.mp4",
+                "video_results": 0.8154713350183823
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0229_Mirror_7.mp4",
+                "video_results": 0.8611118092256433
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0099_Mirror_3.mp4",
+                "video_results": 0.8764364354750689
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0128_Mirror_4.mp4",
+                "video_results": 0.8852265526266659
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0098_Mirror_3.mp4",
+                "video_results": 0.913806459015491
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0100_Mirror_3.mp4",
+                "video_results": 0.9232931174483954
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0129_Mirror_4.mp4",
+                "video_results": 0.8411350175446155
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0195_Mirror_6.mp4",
+                "video_results": 0.8963913337857116
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0037_Mirror_1.mp4",
+                "video_results": 0.8781915926465801
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0163_Mirror_5.mp4",
+                "video_results": 0.9027338514141008
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0066_Mirror_2.mp4",
+                "video_results": 0.906191889444987
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0002_Mirror_0.mp4",
+                "video_results": 0.7303184060489429
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0064_Mirror_2.mp4",
+                "video_results": 0.9305299571916169
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0194_Mirror_6.mp4",
+                "video_results": 0.844155823950674
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0035_Mirror_1.mp4",
+                "video_results": 0.9024742276060815
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0226_Mirror_7.mp4",
+                "video_results": 0.8457993301690794
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0225_Mirror_7.mp4",
+                "video_results": 0.8606106178433287
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0097_Mirror_3.mp4",
+                "video_results": 0.918849900189568
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0000_Mirror_0.mp4",
+                "video_results": 0.8987205131381166
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0102_Mirror_3.mp4",
+                "video_results": 0.9464513180302638
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0198_Mirror_6.mp4",
+                "video_results": 0.8493878383262485
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0067_Mirror_2.mp4",
+                "video_results": 0.9297510483685661
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0065_Mirror_2.mp4",
+                "video_results": 0.9256771237242456
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0033_Mirror_1.mp4",
+                "video_results": 0.8348307590858609
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0196_Mirror_6.mp4",
+                "video_results": 0.9121838663138595
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0038_Mirror_1.mp4",
+                "video_results": 0.8179395189472274
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0197_Mirror_6.mp4",
+                "video_results": 0.8230973636402803
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0166_Mirror_5.mp4",
+                "video_results": 0.811448819029565
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0133_Mirror_4.mp4",
+                "video_results": 0.8324434168198529
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0161_Mirror_5.mp4",
+                "video_results": 0.8365485097847734
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0101_Mirror_3.mp4",
+                "video_results": 0.8687507330202588
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0006_Mirror_0.mp4",
+                "video_results": 0.6838697545668658
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0001_Mirror_0.mp4",
+                "video_results": 0.9310856763054343
+            },
+            {
+                "video_path": "worldlab/outputs/bench-merged-scen/0134_Mirror_4.mp4",
+                "video_results": 0.8150070340025659
+            }
+        ]
+    ]
+}

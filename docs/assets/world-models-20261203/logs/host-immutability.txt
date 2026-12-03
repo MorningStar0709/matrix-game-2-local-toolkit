@@ -1,0 +1,60 @@
+WorldLab host immutability probe — full-tree metadata and outputs-content digests
+Captured at: 2026-12-03T23:10:00+08:00
+
+Scope note: This probe validates the same Bubblewrap overlay mechanism used for the earlier evaluation run. It does not retroactively observe that earlier run.
+
+Exact snapshot command (run before and after the probe):
+python3 -c 'import os, sys, hashlib, stat
+root = "worldlab"
+paths = [root]
+for dirpath, dirnames, filenames in os.walk(root, topdown=True, followlinks=False):
+    dirnames.sort(); filenames.sort()
+    for name in dirnames + filenames:
+        paths.append(os.path.join(dirpath, name))
+meta = hashlib.sha256()
+for path in sorted(paths, key=lambda p: os.path.relpath(p, root)):
+    st = os.lstat(path)
+    rel = os.path.relpath(path, root)
+    if stat.S_ISDIR(st.st_mode): kind = "d"
+    elif stat.S_ISREG(st.st_mode): kind = "f"
+    elif stat.S_ISLNK(st.st_mode): kind = "l"
+    else: kind = "o"
+    meta.update((rel + "\0" + kind + "\0" + str(st.st_size) + "\0" + str(st.st_mtime_ns) + "\n").encode("utf-8", "surrogateescape"))
+outputs = os.path.join(root, "outputs")
+content = hashlib.sha256()
+for dirpath, dirnames, filenames in os.walk(outputs, topdown=True, followlinks=False):
+    dirnames.sort(); filenames.sort()
+    for name in filenames:
+        path = os.path.join(dirpath, name)
+        rel = os.path.relpath(path, outputs)
+        if os.path.islink(path):
+            kind = "l"; file_hash = hashlib.sha256(os.readlink(path).encode("utf-8", "surrogateescape")).hexdigest()
+        else:
+            kind = "f"; h = hashlib.sha256()
+            with open(path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                    h.update(chunk)
+            file_hash = h.hexdigest()
+        content.update((rel + "\0" + kind + "\0" + file_hash + "\n").encode("utf-8", "surrogateescape"))
+print(meta.hexdigest())
+print(content.hexdigest())'
+
+Exact overlay write probe command:
+bwrap --ro-bind / / --dev-bind /dev /dev --overlay-src worldlab --tmp-overlay worldlab --bind tmp tmp --chdir worldlab -- /bin/bash -c 'set -e; sentinel=outputs/.task1-host-immutability-sentinel-20261203; test ! -e "$sentinel"; printf "overlay-only\n" > "$sentinel"; test -f "$sentinel"; echo OVERLAY_RW_OK'
+
+Exact host sentinel absence command (run before and after the probe):
+test ! -e worldlab/outputs/.task1-host-immutability-sentinel-20261203
+
+Probe stdout:
+OVERLAY_RW_OK
+Probe stderr:
+<empty>
+PROBE_EXIT_CODE=0
+OVERLAY_RW_OK=true
+HOST_SENTINEL_ABSENT_BEFORE=true
+HOST_SENTINEL_ABSENT_AFTER=true
+HOST_META_BEFORE=99c548457c7da3d5de17acfb252269f1cd2193dbdda53348cad9fbd6a42fcb35
+HOST_META_AFTER=99c548457c7da3d5de17acfb252269f1cd2193dbdda53348cad9fbd6a42fcb35
+HOST_OUTPUTS_CONTENT_BEFORE=7148c534d2509fe22598b7eff176fa28cfe6ee07ca8f7496761ff68d6050b661
+HOST_OUTPUTS_CONTENT_AFTER=7148c534d2509fe22598b7eff176fa28cfe6ee07ca8f7496761ff68d6050b661
+HOST_WORLDLAB_UNCHANGED=true

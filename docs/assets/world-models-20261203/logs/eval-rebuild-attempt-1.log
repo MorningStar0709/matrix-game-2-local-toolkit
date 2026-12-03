@@ -1,0 +1,51 @@
+=== 22:24:36 eval base-visual (temporal_consistency,aesthetic_quality,imaging_quality,motion_smoothness) on worldlab/outputs/bench-base ===
+Traceback (most recent call last):
+  File "worldlab/upstream/Matrix-Game-1/GameWorldScore/evaluate.py", line 1, in <module>
+    import torch
+  File "worldlab/.venv-bench/lib/python3.10/site-packages/torch/__init__.py", line 496, in <module>
+    from torch._C import *  # noqa: F403
+RuntimeError: Unable to open /dev/urandom
+=== 22:24:37 done base-visual rc=0 ===
+=== 22:24:37 eval merged-visual (temporal_consistency,aesthetic_quality,imaging_quality,motion_smoothness) on worldlab/outputs/bench-merged ===
+Traceback (most recent call last):
+  File "worldlab/upstream/Matrix-Game-1/GameWorldScore/evaluate.py", line 1, in <module>
+    import torch
+  File "worldlab/.venv-bench/lib/python3.10/site-packages/torch/__init__.py", line 496, in <module>
+    from torch._C import *  # noqa: F403
+RuntimeError: Unable to open /dev/urandom
+=== 22:24:37 done merged-visual rc=0 ===
+=== 22:24:37 eval base-action (action_control) on worldlab/outputs/bench-base ===
+Traceback (most recent call last):
+  File "worldlab/upstream/Matrix-Game-1/GameWorldScore/evaluate.py", line 1, in <module>
+    import torch
+  File "worldlab/.venv-bench/lib/python3.10/site-packages/torch/__init__.py", line 496, in <module>
+    from torch._C import *  # noqa: F403
+RuntimeError: Unable to open /dev/urandom
+=== 22:24:37 done base-action rc=0 ===
+=== 22:24:37 eval merged-action (action_control) on worldlab/outputs/bench-merged ===
+Traceback (most recent call last):
+  File "worldlab/upstream/Matrix-Game-1/GameWorldScore/evaluate.py", line 1, in <module>
+    import torch
+  File "worldlab/.venv-bench/lib/python3.10/site-packages/torch/__init__.py", line 496, in <module>
+    from torch._C import *  # noqa: F403
+RuntimeError: Unable to open /dev/urandom
+=== 22:24:38 done merged-action rc=0 ===
+mirror filter base: 56 videos
+=== 22:24:38 eval base-scenario (scenario_consistency) on worldlab/outputs/bench-base-scen ===
+Traceback (most recent call last):
+  File "worldlab/upstream/Matrix-Game-1/GameWorldScore/evaluate.py", line 1, in <module>
+    import torch
+  File "worldlab/.venv-bench/lib/python3.10/site-packages/torch/__init__.py", line 496, in <module>
+    from torch._C import *  # noqa: F403
+RuntimeError: Unable to open /dev/urandom
+=== 22:24:38 done base-scenario rc=0 ===
+mirror filter merged: 56 videos
+=== 22:24:38 eval merged-scenario (scenario_consistency) on worldlab/outputs/bench-merged-scen ===
+Traceback (most recent call last):
+  File "worldlab/upstream/Matrix-Game-1/GameWorldScore/evaluate.py", line 1, in <module>
+    import torch
+  File "worldlab/.venv-bench/lib/python3.10/site-packages/torch/__init__.py", line 496, in <module>
+    from torch._C import *  # noqa: F403
+RuntimeError: Unable to open /dev/urandom
+=== 22:24:39 done merged-scenario rc=0 ===
+EVAL_ALL_DONE 22:24:39

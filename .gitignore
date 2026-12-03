@@ -1,0 +1,13 @@
+models/
+outputs/
+upstream/
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.playwright-cli/
+eval-results/
+.cache/
+build/
+*.log
+!docs/assets/world-models-20261203/logs/*.log

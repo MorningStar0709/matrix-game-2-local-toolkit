@@ -1,0 +1,28 @@
+# Tested direct versions from the WorldLab Python 3.12 environment.
+# PyTorch wheels use the CUDA 13.0 index (the tested builds carry +cu130).
+--index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+--extra-index-url https://pypi.org/simple
+opencv-python==5.1.0.95
+diffusers==0.43.0
+transformers==5.23.0
+tokenizers==0.23.3
+accelerate==1.16.0
+tqdm==4.70.1
+imageio==2.38.2
+imageio-ffmpeg==0.8.1
+easydict==1.14
+ftfy==6.3.1
+numpy==2.5.4
+omegaconf==2.4.0
+einops==0.8.2
+av==19.0.2
+safetensors==0.8.0
+open-clip-torch==4.2.2
+sentencepiece==0.2.3
+pydantic==2.14.4
+scikit-image==0.26.0
+huggingface-hub[cli]==2.4.0
+torchao==0.18.0
+peft==0.22.0

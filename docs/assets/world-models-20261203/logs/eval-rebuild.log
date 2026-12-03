@@ -1,0 +1,127 @@
+=== 22:25:16 eval base-visual (temporal_consistency,aesthetic_quality,imaging_quality,motion_smoothness) on worldlab/outputs/bench-base ===
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1203 22:25:18.878966740 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+args: Namespace(output_path='tmp/eval-compare/base-visual', full_json_dir='worldlab/tools/bench_full_info.json', videos_path='worldlab/outputs/bench-base', dimension=['temporal_consistency', 'aesthetic_quality', 'imaging_quality', 'motion_smoothness'], load_ckpt_from_local=None, read_frame=None, mode='GameWorld', prompt='None', prompt_file=None, category=None, imaging_quality_preprocessing_mode='longer')
+start evaluation
+Evaluation meta data saved to tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_full_info.json
+cur_full_info_path: tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_full_info.json
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+cur_full_info_path: tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_full_info.json
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+worldlab/.venv-bench/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+cur_full_info_path: tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_full_info.json
+Loading pretrained model MUSIQ from home/.cache/GameWorld_bench/pyiqa_model/musiq_spaq_ckpt-358bb6af.pth
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  acc_score_video += float(score)
+cur_full_info_path: tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_full_info.json
+Loading [networks.AMT-S.Model] from [home/.cache/GameWorld_bench/amt_model/amt-s.pth]...
+Evaluation results saved to tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_eval_results.json
+done
+=== 22:39:24 done base-visual rc=0 ===
+=== 22:39:24 eval merged-visual (temporal_consistency,aesthetic_quality,imaging_quality,motion_smoothness) on worldlab/outputs/bench-merged ===
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1203 22:39:26.515776822 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+args: Namespace(output_path='tmp/eval-compare/merged-visual', full_json_dir='worldlab/tools/bench_full_info.json', videos_path='worldlab/outputs/bench-merged', dimension=['temporal_consistency', 'aesthetic_quality', 'imaging_quality', 'motion_smoothness'], load_ckpt_from_local=None, read_frame=None, mode='GameWorld', prompt='None', prompt_file=None, category=None, imaging_quality_preprocessing_mode='longer')
+start evaluation
+Evaluation meta data saved to tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_full_info.json
+cur_full_info_path: tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_full_info.json
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+cur_full_info_path: tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_full_info.json
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+worldlab/.venv-bench/lib/python3.10/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+cur_full_info_path: tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_full_info.json
+Loading pretrained model MUSIQ from home/.cache/GameWorld_bench/pyiqa_model/musiq_spaq_ckpt-358bb6af.pth
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  acc_score_video += float(score)
+cur_full_info_path: tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_full_info.json
+Loading [networks.AMT-S.Model] from [home/.cache/GameWorld_bench/amt_model/amt-s.pth]...
+Evaluation results saved to tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_eval_results.json
+done
+=== 22:51:48 done merged-visual rc=0 ===
+=== 22:51:48 eval base-action (action_control) on worldlab/outputs/bench-base ===
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1203 22:51:50.339118231 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+worldlab/upstream/Matrix-Game-1/GameWorldScore/GameWorld/third_party/IDM/lib/torch_util.py:36: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  return th.has_cuda
+worldlab/upstream/Matrix-Game-1/GameWorldScore/GameWorld/third_party/IDM/lib/torch_util.py:36: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  return th.has_cuda
+worldlab/upstream/Matrix-Game-1/GameWorldScore/GameWorld/third_party/IDM/lib/torch_util.py:36: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  return th.has_cuda
+args: Namespace(output_path='tmp/eval-compare/base-action', full_json_dir='worldlab/tools/bench_full_info.json', videos_path='worldlab/outputs/bench-base', dimension=['action_control'], load_ckpt_from_local=None, read_frame=None, mode='GameWorld', prompt='None', prompt_file=None, category=None, imaging_quality_preprocessing_mode='longer')
+start evaluation
+Evaluation meta data saved to tmp/eval-compare/base-action/results_2026-12-03-22:51:50_full_info.json
+cur_full_info_path: tmp/eval-compare/base-action/results_2026-12-03-22:51:50_full_info.json
+test_videos_length: 91
+Evaluation results saved to tmp/eval-compare/base-action/results_2026-12-03-22:51:50_eval_results.json
+done
+=== 22:53:37 done base-action rc=0 ===
+=== 22:53:37 eval merged-action (action_control) on worldlab/outputs/bench-merged ===
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1203 22:53:39.768507151 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+worldlab/upstream/Matrix-Game-1/GameWorldScore/GameWorld/third_party/IDM/lib/torch_util.py:36: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  return th.has_cuda
+worldlab/upstream/Matrix-Game-1/GameWorldScore/GameWorld/third_party/IDM/lib/torch_util.py:36: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  return th.has_cuda
+worldlab/upstream/Matrix-Game-1/GameWorldScore/GameWorld/third_party/IDM/lib/torch_util.py:36: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  return th.has_cuda
+args: Namespace(output_path='tmp/eval-compare/merged-action', full_json_dir='worldlab/tools/bench_full_info.json', videos_path='worldlab/outputs/bench-merged', dimension=['action_control'], load_ckpt_from_local=None, read_frame=None, mode='GameWorld', prompt='None', prompt_file=None, category=None, imaging_quality_preprocessing_mode='longer')
+start evaluation
+Evaluation meta data saved to tmp/eval-compare/merged-action/results_2026-12-03-22:53:39_full_info.json
+cur_full_info_path: tmp/eval-compare/merged-action/results_2026-12-03-22:53:39_full_info.json
+test_videos_length: 91
+Evaluation results saved to tmp/eval-compare/merged-action/results_2026-12-03-22:53:39_eval_results.json
+done
+=== 22:55:26 done merged-action rc=0 ===
+mirror filter base: 56 videos
+=== 22:55:26 eval base-scenario (scenario_consistency) on worldlab/outputs/bench-base-scen ===
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1203 22:55:27.178128918 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+args: Namespace(output_path='tmp/eval-compare/base-scenario', full_json_dir='worldlab/tools/bench_full_info.json', videos_path='worldlab/outputs/bench-base-scen', dimension=['scenario_consistency'], load_ckpt_from_local=None, read_frame=None, mode='GameWorld', prompt='None', prompt_file=None, category=None, imaging_quality_preprocessing_mode='longer')
+start evaluation
+Evaluation meta data saved to tmp/eval-compare/base-scenario/results_2026-12-03-22:55:27_full_info.json
+cur_full_info_path: tmp/eval-compare/base-scenario/results_2026-12-03-22:55:27_full_info.json
+Evaluation results saved to tmp/eval-compare/base-scenario/results_2026-12-03-22:55:27_eval_results.json
+done
+=== 22:55:43 done base-scenario rc=0 ===
+mirror filter merged: 56 videos
+=== 22:55:43 eval merged-scenario (scenario_consistency) on worldlab/outputs/bench-merged-scen ===
+worldlab/.venv-bench/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1203 22:55:44.270102953 ProcessGroupNCCL.cpp:5310] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+args: Namespace(output_path='tmp/eval-compare/merged-scenario', full_json_dir='worldlab/tools/bench_full_info.json', videos_path='worldlab/outputs/bench-merged-scen', dimension=['scenario_consistency'], load_ckpt_from_local=None, read_frame=None, mode='GameWorld', prompt='None', prompt_file=None, category=None, imaging_quality_preprocessing_mode='longer')
+start evaluation
+Evaluation meta data saved to tmp/eval-compare/merged-scenario/results_2026-12-03-22:55:44_full_info.json
+cur_full_info_path: tmp/eval-compare/merged-scenario/results_2026-12-03-22:55:44_full_info.json
+Evaluation results saved to tmp/eval-compare/merged-scenario/results_2026-12-03-22:55:44_eval_results.json
+done
+=== 22:56:00 done merged-scenario rc=0 ===
+EVAL_ALL_DONE 22:56:00
+action_control         base-action=0.9876 / 0.9423  merged-action=0.9872 / 0.9443
+aesthetic_quality      base-visual=0.5360  merged-visual=0.5362
+imaging_quality        base-visual=0.6640  merged-visual=0.6642
+motion_smoothness      base-visual=0.9782  merged-visual=0.9786
+scenario_consistency   base-scenario=0.8673  merged-scenario=0.8695
+temporal_consistency   base-visual=0.9694  merged-visual=0.9698

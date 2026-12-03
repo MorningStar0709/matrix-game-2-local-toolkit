@@ -1,0 +1,268 @@
+{
+  "generated_at": "2026-12-03T22:56:52+08:00",
+  "asset_root": "docs/assets/world-models-20261203",
+  "hash_algorithm": "sha256",
+  "files": [
+    {
+      "source": "tmp/eval-compare/base-action/results_2026-12-03-22:51:50_eval_results.json",
+      "archived_path": "eval/base-action/results_2026-12-03-22:51:50_eval_results.json",
+      "bytes": 14690,
+      "sha256": "682be2db86363d79fbb4bb40b734feaaaa7b258a4e3709a5fa7256eea07cd882",
+      "purpose": "GameWorldScore 逐视频评测结果 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/base-action/results_2026-12-03-22:51:50_full_info.json",
+      "archived_path": "eval/base-action/results_2026-12-03-22:51:50_full_info.json",
+      "bytes": 5935,
+      "sha256": "3f736de8701a0872a26526a0ae280a424ed87e129e1d4cd90ad3e9127755d113",
+      "purpose": "GameWorldScore 评测元数据 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/base-scenario/results_2026-12-03-22:55:27_eval_results.json",
+      "archived_path": "eval/base-scenario/results_2026-12-03-22:55:27_eval_results.json",
+      "bytes": 9316,
+      "sha256": "149f8b6c3e951363c0178cb6654b8d2ca2901bf7f881a88de14fe569a6d7c04a",
+      "purpose": "GameWorldScore 逐视频评测结果 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/base-scenario/results_2026-12-03-22:55:27_full_info.json",
+      "archived_path": "eval/base-scenario/results_2026-12-03-22:55:27_full_info.json",
+      "bytes": 3813,
+      "sha256": "374f6cfb4fbdf7f018e497afde6b91e43bebfc9ca429c5e29cce0d3d39242637",
+      "purpose": "GameWorldScore 评测元数据 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_eval_results.json",
+      "archived_path": "eval/base-visual/results_2026-12-03-22:25:18_eval_results.json",
+      "bytes": 66972,
+      "sha256": "12d001ad2a6ea778e7a24659c5113e2b52a6f60c413ffc49231a965fd8a7faee",
+      "purpose": "GameWorldScore 逐视频评测结果 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/base-visual/results_2026-12-03-22:25:18_full_info.json",
+      "archived_path": "eval/base-visual/results_2026-12-03-22:25:18_full_info.json",
+      "bytes": 23747,
+      "sha256": "05e07ef4fb2ce2aed383ea6d21fe260041fed1d9fcaa94d100380b039f571398",
+      "purpose": "GameWorldScore 评测元数据 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/merged-action/results_2026-12-03-22:53:39_eval_results.json",
+      "archived_path": "eval/merged-action/results_2026-12-03-22:53:39_eval_results.json",
+      "bytes": 14887,
+      "sha256": "8095fdfc44ba0c406f9b965a652fd8997024ca9f2610b83dbf98ae3a3f104d58",
+      "purpose": "GameWorldScore 逐视频评测结果 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/merged-action/results_2026-12-03-22:53:39_full_info.json",
+      "archived_path": "eval/merged-action/results_2026-12-03-22:53:39_full_info.json",
+      "bytes": 6117,
+      "sha256": "a587c34e806c982832825ca014c9306c9ecc368ccdff8c9e962cd1b51440f5a2",
+      "purpose": "GameWorldScore 评测元数据 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/merged-scenario/results_2026-12-03-22:55:44_eval_results.json",
+      "archived_path": "eval/merged-scenario/results_2026-12-03-22:55:44_eval_results.json",
+      "bytes": 9428,
+      "sha256": "3accd7155c25cd9453b07f8b25c11ab1b5e20e8f90014644a1d0eb310a81e648",
+      "purpose": "GameWorldScore 逐视频评测结果 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/merged-scenario/results_2026-12-03-22:55:44_full_info.json",
+      "archived_path": "eval/merged-scenario/results_2026-12-03-22:55:44_full_info.json",
+      "bytes": 3925,
+      "sha256": "e976b7c2bf3358cc45a3fc130443da21d59504f3c8b4929283adc130a3337f4f",
+      "purpose": "GameWorldScore 评测元数据 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_eval_results.json",
+      "archived_path": "eval/merged-visual/results_2026-12-03-22:39:26_eval_results.json",
+      "bytes": 67731,
+      "sha256": "999918fff3817e932a53168f77b3f36fd069063a3da817bffe8046070428dffd",
+      "purpose": "GameWorldScore 逐视频评测结果 JSON"
+    },
+    {
+      "source": "tmp/eval-compare/merged-visual/results_2026-12-03-22:39:26_full_info.json",
+      "archived_path": "eval/merged-visual/results_2026-12-03-22:39:26_full_info.json",
+      "bytes": 24475,
+      "sha256": "41cb461cae6da8ecea749e70d1013f028d3aa30a1bba8efac1dbc179043f8d94",
+      "purpose": "GameWorldScore 评测元数据 JSON"
+    },
+    {
+      "source": "work/.harness/sdd/world-model-exploration-closure-report/task-2-generate-figures.py",
+      "source_type": "derived_figure_script",
+      "archived_path": "figures/generate_figures.py",
+      "bytes": 18772,
+      "sha256": "cd185d961ca90d35be50cae3c0a0e3c895dd596a442914560359b3d2df284249",
+      "purpose": "两张 SVG 的生成、视觉 QA 与数值自检脚本"
+    },
+    {
+      "source": "Task 2 generated from archived evaluation JSON and LoRA logs",
+      "source_type": "derived_figure",
+      "archived_path": "figures/lora-loss.svg",
+      "bytes": 24802,
+      "sha256": "0e28a5756ce4cb18caeb2bf37f9b5d451a1aa14bad29f3af2503c370c24644cf",
+      "purpose": "LoRA 训练组与 lr=0 对照组 40 步 loss 折线图"
+    },
+    {
+      "source": "Task 2 generated from archived evaluation JSON and LoRA logs",
+      "source_type": "derived_figure",
+      "archived_path": "figures/metric-delta.svg",
+      "bytes": 13927,
+      "sha256": "469115986d0cecd390e66d307e3ac676c98c4174224e6516703a7bc079f28af1",
+      "purpose": "base 与 merged-LoRA 的 7 项聚合指标差值图"
+    },
+    {
+      "source": "worldlab/tools/bench_full_info.json",
+      "archived_path": "logs/bench_full_info.json",
+      "bytes": 714,
+      "sha256": "3d2b429f740e1d9644d5494859cd31a76af22a36f557815c71c37d3f60b3eeec",
+      "purpose": "GameWorldScore 评测模板"
+    },
+    {
+      "source": "tmp/worldlab-eval-rebuild-20261203.log#attempt-1",
+      "archived_path": "logs/eval-rebuild-attempt-1.log",
+      "bytes": 2919,
+      "sha256": "f70248d934fd1c9eaec5b72f59aa67bb94f88c1fe7c7cbd36551b03f72500297",
+      "purpose": "首次沙箱评测尝试失败日志；重试前归档",
+      "source_type": "captured_fragment",
+      "source_note": "The original temporary log was overwritten by the formal retry; this fragment was preserved before retry."
+    },
+    {
+      "source": "tmp/worldlab-eval-rebuild-20261203.log",
+      "archived_path": "logs/eval-rebuild.log",
+      "bytes": 13725,
+      "sha256": "da5d286bf1a8b61ab9d2760c949cd838843c2f6090abd45bd193baa2cd45a7e1",
+      "purpose": "6 个评测 arm 重建完整日志"
+    },
+    {
+      "source": "project_maintainer-supplied historical baseline; OpenChamber project knowledge note 4d68ddaa-0c94-418e-8821-9aa45e4e917c",
+      "source_type": "project_maintainer_supplied_transcription",
+      "source_note": "Standalone historical aggregate baseline transcribed from project_maintainer-supplied values; not a raw evaluator output.",
+      "archived_path": "logs/historical-baseline.json",
+      "bytes": 1082,
+      "sha256": "fcbd45351f735e212be83d0e5da1f17b3c96d00d65a9a244a743da71a77e9d3e",
+      "purpose": "Historical baseline artifact"
+    },
+    {
+      "source": "Task 1 fix round 2 host immutability probe (full-tree metadata + outputs-content digests)",
+      "source_type": "captured_command_output",
+      "source_note": "Replaced the round-1 probe with a real before/after host-state comparison; validates the same overlay mechanism used for the evaluation run.",
+      "archived_path": "logs/host-immutability.txt",
+      "bytes": 2943,
+      "sha256": "7fa1eba9452431f569ac2b57d657ee6682709f5dd1fcb4338a5a3a6e104570d5",
+      "purpose": "WorldLab full-tree metadata and outputs-content before/after immutability evidence"
+    },
+    {
+      "source": "worldlab/outputs/lora-control/train_log.json",
+      "archived_path": "logs/lora-control-train.json",
+      "bytes": 5752,
+      "sha256": "c98ff536acf8a870f6184165670bec0a419640603077402eaccda2e199a2f030",
+      "purpose": "LoRA lr=0 对照组 40 步训练日志"
+    },
+    {
+      "source": "worldlab/outputs/lora-smoke/train_log.json",
+      "archived_path": "logs/lora-smoke-train.json",
+      "bytes": 5771,
+      "sha256": "baab9a3e4e8763833c4adef58e7daa74e9170706e5019018a0bb1a91918ea114",
+      "purpose": "LoRA 训练组 40 步训练日志"
+    },
+    {
+      "source": "worldlab/tools/patches/0001-worldlab-deviations.patch",
+      "archived_path": "logs/worldlab-deviations.patch",
+      "bytes": 9813,
+      "sha256": "3e88896fe017500ab490d0d2273f287116eacc3631f71a0829274a8b02738fed",
+      "purpose": "WorldLab 相对上游的工程偏离补丁"
+    },
+    {
+      "source": "worldlab/outputs/ab-compare.png",
+      "archived_path": "media/ab-compare.png",
+      "bytes": 3597961,
+      "sha256": "2a04e53ab9aafc1610d90fdab41012a7615ac5a46e9d2cb0a9c354bf09dac85b",
+      "purpose": "base 与 merged-LoRA 逐帧差异对比图"
+    },
+    {
+      "source": "worldlab/outputs/0000.png-base.mp4",
+      "archived_path": "media/base-0000.mp4",
+      "bytes": 1060439,
+      "sha256": "b7d4f54f0aa787115acf35d7d1a0042003704b5f7cd28c391684be459b80bc91",
+      "purpose": "base 同图同动作 A/B 代表视频"
+    },
+    {
+      "source": "worldlab/outputs/bench-ab-frames.png",
+      "archived_path": "media/bench-ab-frames.png",
+      "bytes": 2111814,
+      "sha256": "63d3febe67c148d1a818dba067d7563e8492ef3d203620b23e7f65103fe35f21",
+      "purpose": "基准评测 base 与 merged-LoRA 代表帧对比图"
+    },
+    {
+      "source": "worldlab/outputs/bench-base/0000_forward.mp4",
+      "archived_path": "media/bench-base-forward.mp4",
+      "bytes": 333119,
+      "sha256": "48dd736b552e134d5aa2a2dca8c449a8c986a3087bf9c91826318c94509cf583",
+      "purpose": "base 基准 forward 动作代表视频"
+    },
+    {
+      "source": "worldlab/outputs/bench-base-mirror/0000_Mirror_0.mp4",
+      "archived_path": "media/bench-base-mirror.mp4",
+      "bytes": 405408,
+      "sha256": "487f844252fdd9781d1b2d61c403efa7610131f7c2c7d37db9f277f910ea50ec",
+      "purpose": "base 基准 mirror 场景代表视频"
+    },
+    {
+      "source": "worldlab/outputs/bench-merged/0000_forward.mp4",
+      "archived_path": "media/bench-merged-forward.mp4",
+      "bytes": 330256,
+      "sha256": "c51a153531b33e4023f581b3c3d8affeab34492de4184ff0ba30bc6e97935f5f",
+      "purpose": "merged-LoRA 基准 forward 动作代表视频"
+    },
+    {
+      "source": "worldlab/outputs/bench-merged-mirror/0000_Mirror_0.mp4",
+      "archived_path": "media/bench-merged-mirror.mp4",
+      "bytes": 403759,
+      "sha256": "8a7e743aa8305c76307380207e2ba65f638a8289e6aaac97b05ffc544f81f5f6",
+      "purpose": "merged-LoRA 基准 mirror 场景代表视频"
+    },
+    {
+      "source": "worldlab/outputs/demo-21f-smoke.mp4",
+      "archived_path": "media/demo-21f-smoke.mp4",
+      "bytes": 1358454,
+      "sha256": "e57a1bc5ab846a8890715663480399e96a7e144615c08edbb8ba17311b101b7a",
+      "purpose": "交互入口 21 帧代表视频"
+    },
+    {
+      "source": "worldlab/outputs/demo-33f-smoke.mp4",
+      "archived_path": "media/demo-33f-smoke.mp4",
+      "bytes": 2369282,
+      "sha256": "e049d7f4b76e14fc2ad747713cd24bfe4736a7af92b70741e6b8a09b7efd9e35",
+      "purpose": "交互入口 33 帧代表视频"
+    },
+    {
+      "source": "worldlab/outputs/frames-interact.png",
+      "archived_path": "media/frames-interact.png",
+      "bytes": 1066230,
+      "sha256": "2b3051933133b48c6b705b8d0a798c6844009ce2ec42d1828ea91d1af050a3f2",
+      "purpose": "交互过程关键帧拼图"
+    },
+    {
+      "source": "worldlab/outputs/0000.png-lora.mp4",
+      "archived_path": "media/lora-0000.mp4",
+      "bytes": 1130519,
+      "sha256": "e73d83a5b901e66bd2a86001a0188f5ef46da6c1d03d727765282bff41f0f011",
+      "purpose": "merged-LoRA 同图同动作 A/B 代表视频"
+    }
+  ],
+  "updated_at": "2026-12-04T01:22:20+08:00",
+  "self_hash_exception": {
+    "excluded_paths": [
+      "manifest.json",
+      "manifest.sha256"
+    ],
+    "reason": "manifest.json is excluded to avoid self-reference; manifest.sha256 is excluded because it checksums manifest.json and including it would create a recursive checksum cycle.",
+    "checksum_file": "manifest.sha256",
+    "checksum_target": "manifest.json"
+  },
+  "sanitization": {
+    "applied": true,
+    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved."
+  }
+}

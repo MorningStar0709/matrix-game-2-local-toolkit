@@ -1,0 +1,43 @@
+{
+  "artifact_type": "project_maintainer_supplied_historical_baseline",
+  "run_date": "2026-11-21",
+  "provenance": {
+    "supplied_by": "project_maintainer",
+    "source_description": "prior verified 2026-11-21 run",
+    "project_knowledge_note_id": "4d68ddaa-0c94-418e-8821-9aa45e4e917c",
+    "is_raw_output_file": false,
+    "note": "This JSON is a standalone transcription of the project_maintainer-supplied historical aggregate table, not a raw evaluator output file."
+  },
+  "metrics": {
+    "temporal_consistency": {
+      "base": 0.9694,
+      "merged": 0.9698
+    },
+    "aesthetic_quality": {
+      "base": 0.5360,
+      "merged": 0.5362
+    },
+    "imaging_quality": {
+      "base": 0.6640,
+      "merged": 0.6642
+    },
+    "motion_smoothness": {
+      "base": 0.9782,
+      "merged": 0.9786
+    },
+    "scenario_consistency": {
+      "base": 0.8673,
+      "merged": 0.8695
+    },
+    "action_control": {
+      "keyboard": {
+        "base": 0.9876,
+        "merged": 0.9872
+      },
+      "camera": {
+        "base": 0.9423,
+        "merged": 0.9443
+      }
+    }
+  }
+}
