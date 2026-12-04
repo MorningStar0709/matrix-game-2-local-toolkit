@@ -24,16 +24,29 @@ import fnmatch
 from pathlib import Path
 import sys
 
-work = Path(sys.argv[1]).expanduser().resolve()
-out = Path(sys.argv[2]).expanduser().resolve()
+for label, value in (("WORK_DIR", sys.argv[1]), ("EVAL_OUT", sys.argv[2])):
+    if "\n" in value or "\r" in value:
+        raise SystemExit(f"Refusing path containing a newline: {label}={value!r}")
+
+raw_work = Path(sys.argv[1]).expanduser()
+raw_out = Path(sys.argv[2]).expanduser()
+if raw_work.is_symlink() or raw_out.is_symlink():
+    raise SystemExit(f"Refusing unsafe EVAL_OUT or WORK_DIR (symlink): {sys.argv[2]}")
+work = raw_work.resolve()
+out = raw_out.resolve()
 unsafe = {Path("/"), Path.home().resolve(), work}
 # The script's repository root is also never a disposable results directory.
 script_root = Path.cwd().resolve()
 unsafe.update(script_root.parents)
 unsafe.add(script_root)
-reserved = {work / name for name in (
+reserved_raw = {work / name for name in (
     "bench-base", "bench-merged", "bench-base-mirror", "bench-merged-mirror",
     "bench-base-scen", "bench-merged-scen")}
+reserved_raw.update(work.glob("bench-*-mirror"))
+reserved_raw.update(work.glob("bench-*-scen"))
+if any(path.is_symlink() for path in reserved_raw):
+    raise SystemExit(f"Refusing unsafe EVAL_OUT (reserved input is a symlink): {sys.argv[2]}")
+reserved = {path.resolve() for path in reserved_raw}
 for candidate in (out, *out.parents):
     if candidate.parent == work and any(
             fnmatch.fnmatchcase(candidate.name, pattern)

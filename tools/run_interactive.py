@@ -307,7 +307,7 @@ def _bench_items(args):
     for scene in scenes:
         scene_dir = os.path.join(args.bench_images, scene)
         scene_images = [os.path.join(scene_dir, f) for f in sorted(os.listdir(scene_dir))
-                        if f.endswith(".png")]
+                        if f.endswith(".png") and os.path.isfile(os.path.join(scene_dir, f))]
         if not scene_images:
             raise SystemExit(f"no init PNGs for requested scene: {scene}")
         images += scene_images

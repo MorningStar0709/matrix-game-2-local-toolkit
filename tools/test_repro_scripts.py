@@ -76,6 +76,18 @@ class TestEvalCompareFailFast(unittest.TestCase):
         self.assertTrue((self.root / "results" / "base-visual").is_dir())
         self.assertFalse((self.root / "~").exists())
 
+    def test_newline_path_inputs_are_rejected_before_evaluation(self):
+        for variable in ("WORK_DIR", "EVAL_OUT"):
+            with self.subTest(variable=variable):
+                env = {variable: f"{self.root}/unsafe\n{self.out}"}
+                result = self.run_compare(env)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+                self.assertIn("Refusing path containing a newline", result.stderr)
+                self.assertFalse((self.root / "unsafe").exists())
+                self.assertFalse(self.out.exists())
+                self.assertFalse(list(self.root.glob(".worldlab-eval.*")))
+
     def test_zero_result_run_is_rejected(self):
         self.write_eval('mkdir -p "$EVAL_OUT"\nexit 0\n')
         result = self.run_compare()
@@ -254,6 +266,40 @@ class TestEvalCompareFailFast(unittest.TestCase):
                 self.assertIn("Refusing unsafe EVAL_OUT", result.stderr)
                 self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
 
+    def test_symlinked_output_is_rejected_without_touching_target(self):
+        target = self.root / "target"
+        target.mkdir()
+        sentinel = target / "sentinel"
+        sentinel.write_text("keep", encoding="utf-8")
+        self.out.symlink_to(target, target_is_directory=True)
+        result = self.run_compare()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+        self.assertIn("Refusing unsafe EVAL_OUT", result.stderr)
+        self.assertTrue(self.out.is_symlink())
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
+        self.assertFalse(list(target.glob("*-visual")))
+
+    def test_symlinked_reserved_input_cannot_alias_output(self):
+        for name in ("bench-base", "bench-custom-mirror"):
+            with self.subTest(name=name):
+                target = self.root / f"target-{name}"
+                target.mkdir()
+                sentinel = target / "sentinel"
+                sentinel.write_text("keep", encoding="utf-8")
+                reserved = self.work / name
+                if reserved.exists():
+                    shutil.rmtree(reserved)
+                reserved.symlink_to(target, target_is_directory=True)
+                result = self.run_compare({"EVAL_OUT": str(target)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+                self.assertIn("Refusing unsafe EVAL_OUT", result.stderr)
+                self.assertTrue(reserved.is_symlink())
+                self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
+                self.assertFalse(list(target.glob("*-visual")))
+                reserved.unlink()
+
     def test_failed_arm_stops_without_completion_marker(self):
         self.write_eval("exit 7\n")
         result = self.run_compare()
@@ -385,6 +431,30 @@ class TestBenchCompareFailFast(unittest.TestCase):
         self.assertNotIn("ALL_DONE", result.stdout)
         self.assertIn("no init PNGs for requested scene: forest", result.stderr)
         self.assertFalse(self.log.exists())
+
+    def test_fake_png_entries_are_rejected_before_any_arm(self):
+        for kind in ("directory", "broken-symlink"):
+            with self.subTest(kind=kind):
+                for path in (self.images / "forest").iterdir():
+                    if path.is_dir() and not path.is_symlink():
+                        path.rmdir()
+                    else:
+                        path.unlink()
+                fake = self.images / "forest" / "fake.png"
+                if kind == "directory":
+                    fake.mkdir()
+                else:
+                    fake.symlink_to(self.images / "forest" / "missing.png")
+                self.successful_bench()
+                result = self.run_compare({"EXPECTED_NAMES": "0000_video.mp4"})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("ALL_DONE", result.stdout)
+                self.assertIn("no init PNGs for requested scene: forest", result.stderr)
+                self.assertFalse(self.log.exists())
+                if kind == "broken-symlink":
+                    fake.unlink()
+                else:
+                    fake.rmdir()
 
     def test_complete_outputs_print_completion_marker(self):
         self.successful_bench()
@@ -547,6 +617,27 @@ class TestBenchCompareFailFast(unittest.TestCase):
 
 
 class TestBenchPlan(unittest.TestCase):
+    def test_valid_png_symlinks_remain_accepted(self):
+        import argparse
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "run_interactive", ROOT / "tools" / "run_interactive.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            images = Path(tmp)
+            (images / "beach").mkdir()
+            target = images / "target.png"
+            target.write_bytes(b"image")
+            (images / "beach" / "00.png").symlink_to(target)
+            args = argparse.Namespace(
+                bench_images=str(images), bench_scenes="beach", bench_actions="forward",
+                bench_mirror=0, frames=12)
+            items = module._bench_items(args)
+            self.assertEqual(len(items), 1)
+            self.assertEqual(items[0][3], str(images / "beach" / "00.png"))
+
     def test_real_image_extensions_determine_expected_counts(self):
         import argparse
         import importlib.util
