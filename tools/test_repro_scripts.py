@@ -88,6 +88,29 @@ class TestEvalCompareFailFast(unittest.TestCase):
                 self.assertFalse(self.out.exists())
                 self.assertFalse(list(self.root.glob(".worldlab-eval.*")))
 
+    def test_newline_symlink_targets_are_rejected_before_evaluation(self):
+        marker = self.root / "evaluated"
+        self.write_eval(f'touch "{marker}"\n' + self.valid_results_body())
+        target = self.root / "safe\nhome" / "user"
+        target.mkdir(parents=True)
+        link = self.root / "link"
+        link.symlink_to(target, target_is_directory=True)
+        for variable in ("WORK_DIR", "EVAL_OUT"):
+            with self.subTest(variable=variable):
+                if variable == "WORK_DIR":
+                    shutil.copytree(self.work, target / "videos")
+                    work, out = link / "videos", self.out
+                else:
+                    work, out = self.work, link / "results"
+                result = self.run_compare({"WORK_DIR": str(work), "EVAL_OUT": str(out)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+                self.assertIn("Refusing normalized path containing a newline", result.stderr)
+                self.assertIn(variable, result.stderr)
+                self.assertFalse(marker.exists())
+                self.assertFalse(self.out.exists())
+                self.assertFalse((self.root / "home").exists())
+
     def test_zero_result_run_is_rejected(self):
         self.write_eval('mkdir -p "$EVAL_OUT"\nexit 0\n')
         result = self.run_compare()
@@ -279,6 +302,19 @@ class TestEvalCompareFailFast(unittest.TestCase):
         self.assertTrue(self.out.is_symlink())
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
         self.assertFalse(list(target.glob("*-visual")))
+
+    def test_symlinked_work_directory_reports_offending_path(self):
+        target = self.root / "work-target"
+        self.work.rename(target)
+        self.work.symlink_to(target, target_is_directory=True)
+        result = self.run_compare()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("EVAL_ALL_DONE", result.stdout)
+        self.assertIn("Refusing unsafe WORK_DIR (symlink)", result.stderr)
+        self.assertIn(str(self.work), result.stderr)
+        self.assertNotIn(str(self.out), result.stderr)
+        self.assertTrue(self.work.is_symlink())
+        self.assertFalse(self.out.exists())
 
     def test_symlinked_reserved_input_cannot_alias_output(self):
         for name in ("bench-base", "bench-custom-mirror"):

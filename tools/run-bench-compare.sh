@@ -7,7 +7,7 @@
 #   Arm C  outputs/bench-base-mirror   8 组对称序列 × PNG 图（scenario_consistency 专用）
 #   Arm D  outputs/bench-merged-mirror 同上
 #
-# 规模说明：官方协议是 32 图 × 13 动作，这里取 beach/forest 两个场景。
+# 规模说明：官方协议是 32 图 × 76 动作，这里取 beach/forest 两个场景。
 # 预期数量由 _bench_items 根据实际 PNG 文件计算（跳过 .jpg 等其他格式）。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

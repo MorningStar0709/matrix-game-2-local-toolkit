@@ -30,10 +30,15 @@ for label, value in (("WORK_DIR", sys.argv[1]), ("EVAL_OUT", sys.argv[2])):
 
 raw_work = Path(sys.argv[1]).expanduser()
 raw_out = Path(sys.argv[2]).expanduser()
-if raw_work.is_symlink() or raw_out.is_symlink():
-    raise SystemExit(f"Refusing unsafe EVAL_OUT or WORK_DIR (symlink): {sys.argv[2]}")
+if raw_work.is_symlink():
+    raise SystemExit(f"Refusing unsafe WORK_DIR (symlink): {sys.argv[1]}")
+if raw_out.is_symlink():
+    raise SystemExit(f"Refusing unsafe EVAL_OUT (symlink): {sys.argv[2]}")
 work = raw_work.resolve()
 out = raw_out.resolve()
+for label, path in (("WORK_DIR", work), ("EVAL_OUT", out)):
+    if "\n" in str(path) or "\r" in str(path):
+        raise SystemExit(f"Refusing normalized path containing a newline: {label}={str(path)!r}")
 unsafe = {Path("/"), Path.home().resolve(), work}
 # The script's repository root is also never a disposable results directory.
 script_root = Path.cwd().resolve()
