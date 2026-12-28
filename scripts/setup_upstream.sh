@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clone the exact tested upstream revision, then apply the WorldLab deviations.
+# Clone the exact tested upstream revision, then apply patches/0001-worldlab-deviations.patch.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 COMMIT="51913b2bfa78a6d54de912b8348b1d318f4d36e2"
@@ -44,4 +44,4 @@ if [[ -e "$TEMP_DIR" ]]; then
 fi
 trap - EXIT
 TEMP_DIR=""
-echo "Upstream ready at $UPSTREAM_DIR ($COMMIT + WorldLab patch)."
+echo "Upstream ready at $UPSTREAM_DIR ($COMMIT + patches/0001-worldlab-deviations.patch)."

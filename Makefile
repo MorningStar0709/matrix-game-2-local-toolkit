@@ -4,7 +4,7 @@ PYTHON ?= python3
 
 help:
 	@printf '%s\n' \
-	  'setup              Clone pinned upstream and apply the WorldLab patch' \
+	  'setup              Clone pinned upstream and apply patches/0001-worldlab-deviations.patch' \
 	  'models             Download public Matrix-Game 2.0 weights' \
 	  'test               Run CPU unit tests (requires upstream/ for model tests)' \
 	  'train IMAGES=...   Run the LoRA smoke training with explicit images' \

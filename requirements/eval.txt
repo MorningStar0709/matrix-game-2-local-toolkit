@@ -1,4 +1,4 @@
-# Tested direct versions from the WorldLab Python 3.10 evaluation environment.
+# Tested direct versions from the Python 3.10 evaluation environment used for this toolkit.
 # Keep evaluation separate from requirements/inference.txt: upstream GameWorldScore
 # requires numpy<2 and transformers 4.33.2.
 --index-url https://download.pytorch.org/whl/cu130

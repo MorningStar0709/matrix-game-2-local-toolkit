@@ -1,6 +1,8 @@
-# WorldLab
+# Matrix-Game 2.0 Local Toolkit
 
 Matrix-Game 2.0 本机交互、LoRA 微调与 GameWorldScore 评测工具集。
+
+非官方工具集：与上游 Matrix-Game（SkyworkAI）无关联，也未获其背书。
 
 ![Interactive demo](assets/interactive-demo.gif)
 

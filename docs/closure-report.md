@@ -139,7 +139,7 @@ base checkpoint 在磁盘上是 F32，merged checkpoint 在磁盘上是 BF16，�
 
 ### 5.1 从静态入口到逐块交互
 
-WorldLab 提供两个推理入口：随机动作入口用于冒烟和计时，交互入口按 block 接收键盘与相机动作。交互协议每块一行，键盘使用 `w/s/a/d`，相机使用 `i/k/j/l`，`q/u` 表示不动；空行重复上一动作，`stop` 在本块后结束。组合动作可以改变键盘和相机两个条件，使同一初始图沿不同轨迹演化。
+本工具集提供两个推理入口：随机动作入口用于冒烟和计时，交互入口按 block 接收键盘与相机动作。交互协议每块一行，键盘使用 `w/s/a/d`，相机使用 `i/k/j/l`，`q/u` 表示不动；空行重复上一动作，`stop` 在本块后结束。组合动作可以改变键盘和相机两个条件，使同一初始图沿不同轨迹演化。
 
 典型脚本化冒烟为 `--frames 12 --scripted "w l;w;a j;d i"`，共 4 块：前进并右转、前进、左移并左转、右移并抬头。该轮正常退出且没有 traceback。输出包含每块刷新的视频、整段视频与带键鼠图标的版本。终端预览使用 ANSI 半块字符画，不是完整渲染器；终端高度不足或非 TTY 环境下会自动关闭，因此「终端能玩」与「高质量实时显示」要分开理解。
 
@@ -279,7 +279,7 @@ P0 的目标是提高结论可信度，而不是追求更高的单个分数。P1
 
 ### 8.3 复现路径与命令
 
-以下命令在 WorldLab 工作目录执行，用于说明原始实验入口。本次公开整理未再生成数据、视频或图表；评测 JSON 与图表已于 2026-12-03 重建并归档。运行脚本会 `cd` 到 `upstream/Matrix-Game-2`，因此输入、checkpoint 与输出路径使用绝对路径；下面通过环境变量构造这些路径。
+以下命令在原始实验工作目录执行，用于说明原始实验入口。本次公开整理未再生成数据、视频或图表；评测 JSON 与图表已于 2026-12-03 重建并归档。运行脚本会 `cd` 到 `upstream/Matrix-Game-2`，因此输入、checkpoint 与输出路径使用绝对路径；下面通过环境变量构造这些路径。
 
 ```bash
 export WORLDLAB_ROOT="$PWD"
@@ -318,7 +318,7 @@ bash tools/run-bench-compare.sh
 bash tools/run-eval-compare.sh
 ```
 
-原始正式评测通过 Bubblewrap overlay 运行 `bash tools/run-eval-compare.sh`。以下命令在 WorldLab 工作目录执行，外层仅增加只读沙箱；`WORLDLAB_TMP` 用于接收结果与日志：
+原始正式评测通过 Bubblewrap overlay 运行 `bash tools/run-eval-compare.sh`。以下命令在原始实验工作目录执行，外层仅增加只读沙箱；`WORLDLAB_TMP` 用于接收结果与日志：
 
 ```bash
 export WORLDLAB_TMP="$(mktemp -d)"

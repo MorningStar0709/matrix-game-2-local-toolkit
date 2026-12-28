@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Matrix-Game 2.0 推理入口（WorldLab）
+# Matrix-Game 2.0 推理入口（本工具集）
 # 用法: bash tools/run-inference.sh [num_output_frames] [img_path] [checkpoint]
 set -euo pipefail
 cd "$(dirname "$0")/.."

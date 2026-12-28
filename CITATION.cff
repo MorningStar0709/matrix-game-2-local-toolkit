@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
-title: "WorldLab"
+title: "Matrix-Game 2.0 Local Toolkit"
 authors:
   - family-names: Zhang
     given-names: Yixiang
 version: 0.1.0
 license: MIT
+repository-code: "https://github.com/MorningStar0709/matrix-game-2-local-toolkit"
