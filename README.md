@@ -62,12 +62,12 @@ make test
 ### 2. 训练、合并与交互
 
 ```bash
-make train IMAGES="/path/to/a.png /path/to/b.png"
+make train IMAGES="assets/lora-training/characters/*.png"
 .venv/bin/python tools/merge_lora.py
 .venv/bin/python tools/run_interactive.py --frames 12 --scripted "w l;w;a j;d i"
 ```
 
-`IMAGES` 是空格分隔的图像文件列表，不是目录；将 `/path/to/a.png /path/to/b.png` 替换为实际文件路径。`make train` 默认运行 40 步 LoRA 冒烟，并记录显存；合并后的 checkpoint 可直接由交互入口加载。产物写入 `outputs/` 与 `models/Matrix-Game-2.0/lora_card_style/`。
+`IMAGES` 是空格分隔的图像文件列表，不是目录；这里使用本仓公开的 17 张角色训练图，也可以替换为其他实际文件路径。原始训练集共 18 张，另有 1 张未公开，详见 [assets/lora-training/](assets/lora-training/)。`make train` 默认运行 40 步 LoRA 冒烟，并记录显存；合并后的 checkpoint 可直接由交互入口加载。产物写入 `outputs/` 与 `models/Matrix-Game-2.0/lora_card_style/`。
 
 ### 3. 生成评测视频并评分
 
@@ -102,6 +102,7 @@ make eval
 │   └── run-eval-compare.sh
 ├── patches/
 ├── assets/                         # README GIF 与静态图
+│   └── lora-training/              # 公开的 17 张 LoRA 训练角色图与生成脚本
 ├── docs/
 │   ├── closure-report.md
 │   └── assets/world-models-20261203/ # 逐视频证据、日志、MP4 与清单
@@ -113,6 +114,8 @@ make eval
 ## 限制
 
 - 训练仅为单 seed、40 步冒烟，不代表训练完成或风格迁移完成。
+- 训练集实际 18 张；本仓公开其中 17 张角色图与生成脚本，`works-fox.png` 未公开（风格参考来源未记录），因此 LoRA 的 A/B 不能被第三方完全复现。
+- README 的两个 GIF 的原合成命令未归档；`scripts/rebuild_readme_gifs.sh` 可从归档 MP4 重建到临时目录（尺寸、时长、帧数与现有 GIF 一致），现有 GIF 未被替换。
 - 评测使用 7×13 适配子集，未运行官方 32×76 全协议。
 - 仅 6/7 维度可用；`object_consistency` 未测。
 - 无重复实验、统计区间或显著性检验，不能把微小分差写成提升。
