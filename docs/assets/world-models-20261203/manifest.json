@@ -263,6 +263,6 @@
   },
   "sanitization": {
     "applied": true,
-    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved. On 2026-12-28 the two internal provenance identifiers recorded in this manifest (a private workspace path and a project-knowledge note ID) were replaced with neutral descriptions; no archived file bytes were changed, so every per-file sha256 entry above is unchanged."
+    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved. On 2026-12-28 the two internal provenance identifiers recorded in this manifest (a private workspace path and a project-knowledge note ID) were replaced with neutral descriptions; no archived file bytes were changed, so every per-file sha256 entry above is unchanged. One archived evidence file (logs/historical-baseline.json) still contains an opaque internal project-knowledge note ID; it was left byte-identical on purpose so that every per-file sha256 entry stays valid."
   }
 }

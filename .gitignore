@@ -11,3 +11,4 @@ eval-results/
 build/
 *.log
 !docs/assets/world-models-20261203/logs/*.log
+.harness/
