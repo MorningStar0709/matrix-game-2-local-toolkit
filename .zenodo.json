@@ -1,0 +1,13 @@
+{
+  "title": "WorldLab",
+  "creators": [
+    {
+      "name": "Zhang, Yixiang",
+      "family_name": "Zhang",
+      "given_name": "Yixiang"
+    }
+  ],
+  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Matrix-Game 2.0 本机交互、LoRA 微调与 GameWorldScore 评测工具集：键鼠逐 block 交互入口、40 步 LoRA 冒烟训练与权重合并、适配子集评测脚本，以及逐视频评测 JSON、训练日志、代表视频与 SHA-256 完整性清单。本仓库不分发模型权重。"
+}
