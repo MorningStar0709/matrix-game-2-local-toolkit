@@ -13,7 +13,7 @@ PRIVATE_MARKERS = (
 )
 PUBLIC_ROOTS = ("tools", "scripts", "patches", "requirements", "assets", "docs")
 PUBLIC_FILES = (
-    "Makefile", "README.md", "LICENSE", "NOTICE", ".gitignore",
+    "Makefile", "README.md", "README.zh-CN.md", "LICENSE", "NOTICE", ".gitignore",
     "CITATION.cff", ".zenodo.json",
 )
 BINARY_SUFFIXES = {
