@@ -3,9 +3,10 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-# Join fragments so this test does not itself contain the forbidden literals.
+# Join fragments so this test does not itself contain the forbidden literals,
+# including the local account name.
 PRIVATE_MARKERS = (
-    "/" + "/".join(("home", "skyler")),
+    "/" + "/".join(("home", "".join(("sky", "ler")))),
     "/" + "/".join(("tmp", "opencode")),
     "~/" + "Work" + "Place",
     "-".join(("holo", "card", "site")),

@@ -88,7 +88,7 @@
       "purpose": "GameWorldScore 评测元数据 JSON"
     },
     {
-      "source": "work/.harness/sdd/world-model-exploration-closure-report/task-2-generate-figures.py",
+      "source": "derived figure-generation script from a private task workspace (path not published)",
       "source_type": "derived_figure_script",
       "archived_path": "figures/generate_figures.py",
       "bytes": 18772,
@@ -135,7 +135,7 @@
       "purpose": "6 个评测 arm 重建完整日志"
     },
     {
-      "source": "project_maintainer-supplied historical baseline; OpenChamber project knowledge note 4d68ddaa-0c94-418e-8821-9aa45e4e917c",
+      "source": "project_maintainer-supplied historical baseline",
       "source_type": "project_maintainer_supplied_transcription",
       "source_note": "Standalone historical aggregate baseline transcribed from project_maintainer-supplied values; not a raw evaluator output.",
       "archived_path": "logs/historical-baseline.json",
@@ -251,7 +251,7 @@
       "purpose": "merged-LoRA 同图同动作 A/B 代表视频"
     }
   ],
-  "updated_at": "2026-12-04T01:22:20+08:00",
+  "updated_at": "2026-12-28T15:24:56+08:00",
   "self_hash_exception": {
     "excluded_paths": [
       "manifest.json",
@@ -263,6 +263,6 @@
   },
   "sanitization": {
     "applied": true,
-    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved."
+    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved. On 2026-12-28 the two internal provenance identifiers recorded in this manifest (a private workspace path and a project-knowledge note ID) were replaced with neutral descriptions; no archived file bytes were changed, so every per-file sha256 entry above is unchanged."
   }
 }
