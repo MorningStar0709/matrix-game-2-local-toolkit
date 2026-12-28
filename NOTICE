@@ -32,6 +32,47 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Upstream license scope
+----------------------
+
+The pinned Matrix-Game 2.0 root LICENSE and its model card state the MIT
+license. That grant does not cover every directory of the upstream tree: the
+upstream `wan/README.md` states that the code in `wan/` is modified from Wan2.1
+(https://github.com/Wan-Video/Wan2.1) under the Apache-2.0 license.
+`patches/0001-worldlab-deviations.patch` modifies three files in that directory
+-- `wan/modules/action_module.py`, `wan/modules/attention.py` and
+`wan/vae/wanx_vae_src/attention.py` -- so those changes apply to Apache-2.0
+licensed upstream code. The same patch also adjusts
+`Matrix-Game-2/inference.py`, `Matrix-Game-2/inference_streaming.py` and
+`Matrix-Game-1/GameWorldScore/GameWorld/third_party/DROID-SLAM/setup.py`.
+
+This repository distributes that patch as a diff only. It does not vendor or
+redistribute upstream Matrix-Game source code, the Wan2.1-derived `wan/`
+modules, or any model weights; `make setup` clones the pinned upstream commit
+into a local `upstream/` directory.
+
+Non-commercial and research-only evaluation components
+------------------------------------------------------
+
+The GameWorldScore evaluation stack in upstream `Matrix-Game-1/GameWorldScore`
+depends on components that are licensed for non-commercial or research use only:
+
+- AMT-S (`third_party/amt/LICENSE`): Creative Commons
+  Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Commercial use
+  requires a separate licence from the rights holders.
+- LiteFlowNet (`third_party/amt/flow_generation/liteflownet`): the upstream
+  README states that the authors' material is provided for research purposes
+  only.
+- pyiqa (installed by `requirements/eval.txt` as pyiqa==0.1.10): Creative
+  Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (CC BY-NC-SA 4.0), plus the NTU S-Lab licence for parts of the package.
+
+These components are used but not redistributed by this project: they are
+obtained from the pinned upstream checkout or from PyPI when the evaluation
+environment is installed. Their use is limited to non-commercial and research
+purposes under their own terms; this project's MIT licence does not extend to
+them.
+
 Third-party components and assets retain their respective licenses. This
 project does not distribute model weights. GameWorldScore is located in the
 upstream Matrix-Game-1 directory; its third-party dependencies and weights are
