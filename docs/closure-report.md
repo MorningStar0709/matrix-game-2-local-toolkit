@@ -241,7 +241,7 @@ GameWorldScore 位于上游 `Matrix-Game-1/GameWorldScore/`，不是 Matrix-Game
 
 ### 7.4 跨域 A/B 与未测维度
 
-benchmark 的代表帧对比见下图。base 与 merged 使用相同评测动作和初始图，便于观察合并权重在 Minecraft 域上的变化。与卡牌同域 A/B 不同，这里的任务是检查微小改动是否跨域带来可测量影响；当前答案是没有观察到明显指标变化。
+benchmark 的代表帧对比见下图。base 与 merged 使用相同评测动作和初始图，便于观察合并权重在 Minecraft 域上的变化。与第 6.3 节同一输入图、同一 seed、同一动作序列的 A/B 不同（该 A/B 的输入是上游 `demo_images/universal/0000.png`，一幅油画质感的风景画，既不是 18 张卡牌训练图之一，也不是 Minecraft 评测场景），这里的任务是检查微小改动是否跨域带来可测量影响；当前答案是没有观察到明显指标变化。
 
 ![benchmark 同动作 base 与 merged 代表帧](assets/world-models-20261203/media/bench-ab-frames.png)
 
@@ -343,7 +343,7 @@ bwrap \
 |:--|:--|:--|
 | 交互 | [frames-interact.png](assets/world-models-20261203/media/frames-interact.png)、[demo-33f-smoke.mp4](assets/world-models-20261203/media/demo-33f-smoke.mp4) | 关键帧与代表视频 |
 | 训练 | [lora-loss.svg](assets/world-models-20261203/figures/lora-loss.svg)、[lora-smoke-train.json](assets/world-models-20261203/logs/lora-smoke-train.json)、[lora-control-train.json](assets/world-models-20261203/logs/lora-control-train.json) | 训练曲线、逐步 loss、显存与参数 |
-| 同域 A/B | [ab-compare.png](assets/world-models-20261203/media/ab-compare.png)、[base-0000.mp4](assets/world-models-20261203/media/base-0000.mp4)、[lora-0000.mp4](assets/world-models-20261203/media/lora-0000.mp4) | 合并权重的定性变化 |
+| 同图同动作 A/B | [ab-compare.png](assets/world-models-20261203/media/ab-compare.png)、[base-0000.mp4](assets/world-models-20261203/media/base-0000.mp4)、[lora-0000.mp4](assets/world-models-20261203/media/lora-0000.mp4) | 合并权重的定性变化 |
 | 评测 | [metric-delta.svg](assets/world-models-20261203/figures/metric-delta.svg)、[bench-ab-frames.png](assets/world-models-20261203/media/bench-ab-frames.png) | 指标差与跨域关键帧 |
 | 评测视频 | [forward base](assets/world-models-20261203/media/bench-base-forward.mp4)、[forward merged](assets/world-models-20261203/media/bench-merged-forward.mp4)、[mirror base](assets/world-models-20261203/media/bench-base-mirror.mp4)、[mirror merged](assets/world-models-20261203/media/bench-merged-mirror.mp4) | 跨域动作与镜像序列 |
 | 评测日志 | [eval-rebuild.log](assets/world-models-20261203/logs/eval-rebuild.log)、[bench_full_info.json](assets/world-models-20261203/logs/bench_full_info.json)、[historical-baseline.json](assets/world-models-20261203/logs/historical-baseline.json) | 运行终态、输入清单与历史对照 |
