@@ -37,12 +37,14 @@ Upstream license scope
 
 The pinned Matrix-Game 2.0 root LICENSE and its model card state the MIT
 license. That grant does not cover every directory of the upstream tree: the
-upstream `wan/README.md` states that the code in `wan/` is modified from Wan2.1
+upstream `Matrix-Game-2/wan/README.md` states that the code in
+`Matrix-Game-2/wan/` is modified from Wan2.1
 (https://github.com/Wan-Video/Wan2.1) under the Apache-2.0 license.
 `patches/0001-worldlab-deviations.patch` modifies three files in that directory
--- `wan/modules/action_module.py`, `wan/modules/attention.py` and
-`wan/vae/wanx_vae_src/attention.py` -- so those changes apply to Apache-2.0
-licensed upstream code. The same patch also adjusts
+-- `Matrix-Game-2/wan/modules/action_module.py`,
+`Matrix-Game-2/wan/modules/attention.py` and
+`Matrix-Game-2/wan/vae/wanx_vae_src/attention.py` -- so those changes apply to
+Apache-2.0 licensed upstream code. The same patch also adjusts
 `Matrix-Game-2/inference.py`, `Matrix-Game-2/inference_streaming.py` and
 `Matrix-Game-1/GameWorldScore/GameWorld/third_party/DROID-SLAM/setup.py`.
 
@@ -65,7 +67,8 @@ depends on components that are licensed for non-commercial or research use only:
   only.
 - pyiqa (installed by `requirements/eval.txt` as pyiqa==0.1.10): Creative
   Commons Attribution-NonCommercial-ShareAlike 4.0 International
-  (CC BY-NC-SA 4.0), plus the NTU S-Lab licence for parts of the package.
+  (CC BY-NC-SA 4.0) in its LICENSE file, plus the S-Lab License 1.0 in its
+  LICENSE-S-Lab file (non-commercial use only).
 
 These components are used but not redistributed by this project: they are
 obtained from the pinned upstream checkout or from PyPI when the evaluation

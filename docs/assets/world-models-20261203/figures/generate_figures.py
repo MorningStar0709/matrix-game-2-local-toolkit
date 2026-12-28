@@ -32,6 +32,23 @@ from matplotlib.transforms import Bbox
 REPO = Path(__file__).resolve().parents[4]
 ROOT = REPO / "docs/assets/world-models-20261203"
 FIGURES = ROOT / "figures"
+SANITIZATION_NOTE = (
+    "Absolute source roots in text evidence were replaced with "
+    "repository-relative prefixes; binary media and numeric values were "
+    "preserved. On 2026-12-28 the two internal provenance identifiers "
+    "recorded in this manifest (a private workspace path and a "
+    "project-knowledge note ID) were replaced with neutral descriptions. "
+    "The only archived file whose bytes were changed in that 2026-12-28 "
+    "pass is figures/generate_figures.py, so that regenerating this manifest "
+    "cannot revert that disclosure; its bytes and sha256 entry were updated "
+    "accordingly, while all other per-file sha256 entries remain unchanged. "
+    "One archived evidence file (logs/historical-baseline.json) still "
+    "contains an opaque internal project-knowledge note ID; it was left "
+    "byte-identical on purpose so that its per-file sha256 entry stays "
+    "valid. One archived evidence file (logs/host-immutability.txt) contains "
+    "internal task-style sentinel filenames; it was left byte-identical on "
+    "purpose so that its per-file sha256 entry stays valid."
+)
 _preview_dir = Path(os.environ.get("FIGURE_PREVIEW_DIR", "build/figure-previews")).expanduser()
 PREVIEWS = _preview_dir if _preview_dir.is_absolute() else REPO / _preview_dir
 
@@ -326,7 +343,7 @@ def update_manifest() -> None:
     manifest["asset_root"] = "docs/assets/world-models-20261203"
     manifest["sanitization"] = {
         "applied": True,
-        "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved.",
+        "note": SANITIZATION_NOTE,
     }
     manifest["updated_at"] = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")

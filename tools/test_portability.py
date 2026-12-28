@@ -12,7 +12,10 @@ PRIVATE_MARKERS = (
     "-".join(("holo", "card", "site")),
 )
 PUBLIC_ROOTS = ("tools", "scripts", "patches", "requirements", "assets", "docs")
-PUBLIC_FILES = ("Makefile", "README.md", "LICENSE", "NOTICE", ".gitignore")
+PUBLIC_FILES = (
+    "Makefile", "README.md", "LICENSE", "NOTICE", ".gitignore",
+    "CITATION.cff", ".zenodo.json",
+)
 BINARY_SUFFIXES = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".avi", ".mkv",
     ".pdf", ".safetensors", ".pt", ".pth", ".bin", ".ico", ".woff", ".woff2",

@@ -91,8 +91,8 @@
       "source": "derived figure-generation script from a private task workspace (path not published)",
       "source_type": "derived_figure_script",
       "archived_path": "figures/generate_figures.py",
-      "bytes": 18772,
-      "sha256": "cd185d961ca90d35be50cae3c0a0e3c895dd596a442914560359b3d2df284249",
+      "bytes": 19772,
+      "sha256": "5b06117df9c2ce156e1e2a883d0eb5baf3dcc0acfa273fdf8ef5e517e4119dd0",
       "purpose": "两张 SVG 的生成、视觉 QA 与数值自检脚本"
     },
     {
@@ -263,6 +263,6 @@
   },
   "sanitization": {
     "applied": true,
-    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved. On 2026-12-28 the two internal provenance identifiers recorded in this manifest (a private workspace path and a project-knowledge note ID) were replaced with neutral descriptions; no archived file bytes were changed, so every per-file sha256 entry above is unchanged. One archived evidence file (logs/historical-baseline.json) still contains an opaque internal project-knowledge note ID; it was left byte-identical on purpose so that every per-file sha256 entry stays valid."
+    "note": "Absolute source roots in text evidence were replaced with repository-relative prefixes; binary media and numeric values were preserved. On 2026-12-28 the two internal provenance identifiers recorded in this manifest (a private workspace path and a project-knowledge note ID) were replaced with neutral descriptions. The only archived file whose bytes were changed in that 2026-12-28 pass is figures/generate_figures.py, so that regenerating this manifest cannot revert that disclosure; its bytes and sha256 entry were updated accordingly, while all other per-file sha256 entries remain unchanged. One archived evidence file (logs/historical-baseline.json) still contains an opaque internal project-knowledge note ID; it was left byte-identical on purpose so that its per-file sha256 entry stays valid. One archived evidence file (logs/host-immutability.txt) contains internal task-style sentinel filenames; it was left byte-identical on purpose so that its per-file sha256 entry stays valid."
   }
 }
