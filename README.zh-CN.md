@@ -2,6 +2,9 @@
 
 [English](README.md) | 简体中文
 
+[![DOI（代码，全部版本）](https://zenodo.org/badge/DOI/10.5281/zenodo.25718214.svg)](https://doi.org/10.5281/zenodo.25718214)
+[![DOI（报告）](https://zenodo.org/badge/DOI/10.5281/zenodo.25718385.svg)](https://doi.org/10.5281/zenodo.25718385)
+
 Matrix-Game 2.0 本机交互、LoRA 微调与 GameWorldScore 评测工具集。
 
 非官方工具集：与上游 Matrix-Game（SkyworkAI）无关联，也未获其背书。

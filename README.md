@@ -2,6 +2,9 @@
 
 English | [简体中文](README.zh-CN.md)
 
+[![DOI (code, all versions)](https://zenodo.org/badge/DOI/10.5281/zenodo.25718214.svg)](https://doi.org/10.5281/zenodo.25718214)
+[![DOI (report)](https://zenodo.org/badge/DOI/10.5281/zenodo.25718385.svg)](https://doi.org/10.5281/zenodo.25718385)
+
 Local interactive, LoRA fine-tuning, and GameWorldScore evaluation toolkit for Matrix-Game 2.0.
 
 Unofficial toolkit: not affiliated with, endorsed by, or sponsored by SkyworkAI or the Matrix-Game authors.
